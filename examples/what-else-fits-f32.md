@@ -131,10 +131,70 @@ These appear in the shortlist but are **not** things you bolt on:
   gate's absence most likely reflects how the wheel was ordered rather than missing hardware. Verify
   against the car before concluding anything.
 - **`205` / `2TB` / `2MK` transmission codes** — real hardware, obviously not retrofittable. They
-  appear because `GETRIEBETYP` and the sport-mode display are HU-side.
+  appear because `GETRIEBETYP` and the sport-mode display are HU-side. See §3.1 — their *absence* is
+  informative, and the rev-matching question they prompt has a clean negative answer.
 - **`507` PDC rear-only** — a *lesser* variant of the `508` the car has. Ignore.
 - Trim lines, packages, wheels and speedometer units — filtered by `--hardware-only`, and cosmetic
   regardless.
+
+### 3.1 The 6MT, and rev matching — a negative result
+
+The transmission codes above settle a useful fact. `GETRIEBETYP` (`3004/9/00000011b`) is gated on
+exactly `205` / `2TB` / `2MK`, and `SPA_CHECKBOX` (`3001/66/00010000b`) is gated on **`NOT 205`**.
+The F32's VO carries none of the three. **This car is the 6-speed manual**, confirmed from the gate
+structure rather than from the window sticker — *evidence: firmware*.
+
+That raises the obvious follow-on: can the head unit do anything about **automatic rev matching**
+(the throttle blip on downshift)? Searched all 1481 parameters in CAFD `00001EF6` for every plausible
+token — `ZWISCHENGAS`, `DREHZAHL`, `BLIP`, `MATCH`, `KUPPLUNG`/`CLUTCH`, `SCHALT`, `GEAR`, `LAUNCH`,
+`RPM`, `DRIVELOGIC`:
+
+```sh
+python3 -c "
+import json,re
+d=json.load(open('capabilities/coding/definitions/cafd_00001ef6_definitions.json'))
+pat=re.compile(r'ZWISCHENGAS|DREHZAHL|BLIP|REV_?MATCH|KUPPL|CLUTCH|LAUNCH|RPM|DRIVELOGIC|GETRIEBE',re.I)
+for r in d:
+    if pat.search(' '.join(str(r.get(k)) for k in ('token','name','field'))):
+        print(r['coord'], r['token'], '|', r['name'])"
+```
+
+Search the **identifier** fields (`token`/`name`/`field`), not the whole record — the prose
+descriptions contain English words like "matching" and "gear" and will drown the result in false
+positives. Three hits out of 1481, and none of them is a control:
+
+```
+3000/34/00000010b M_INSZENIERUNG | M launch/staging animation  (cosmetic)
+3001/16/00100000b SMG            | Sequential M Gearbox (SMG/DCT) fitted  (2MK-gated, inert here)
+3004/9/00000011b  GETRIEBETYP    | Transmission type  (display only)
+```
+
+**No rev-matching parameter exists in the head unit.** Every drivetrain-adjacent HU parameter is
+display or menu plumbing:
+
+| Coordinate | Parameter | What it actually is |
+|---|---|---|
+| `3004/9/00000011b` | `GETRIEBETYP` | which transmission the HU *displays* |
+| `3001/16/00100000b` | `SMG` | DCT-fitted flag; `2MK`-gated, inert here |
+| `3001/66/00010000b` | `SPA_CHECKBOX` | sport-mode checkbox in the menu |
+| `3008/1/00010000b` | `SPORT_CONF_ENGINE` | whether SPORT mode *offers* an engine-response setting |
+| `3008/1/01100000b` | `SPORT_CONF_GEAR_TYPE` | whether SPORT mode offers a transmission setting |
+
+Same shape as the PDC-tone finding in [trailer-module.md](trailer-module.md) §4.1: the HU is the
+display surface, and the behaviour lives elsewhere — here, in the **DME**.
+
+**And the feature is already fitted.** F3x/F2x non-M manuals rev-match from the factory; the owner
+traffic is overwhelmingly people trying to turn it *off*, not on. Its real gate is **DSC**: hold DSC
+OFF for ~10 s and the blip stops. Sport+ on its own does not disable it. *Evidence: field report.*
+
+**Do not** reach for the coding lever people use to kill it permanently — `TCM_STARTLOCK_CLUTCH`, the
+clutch-start check, which lives in the transmission/engine side and not the HU. Disabling it takes
+out the clutch pedal sensor and **everything downstream of it**: hill hold, anti-stall, auto
+start-stop — and it lets the car crank in gear with the clutch up. That is a safety regression for a
+driving-feel preference. Porting the F8x M car's rev-match calibration is also a dead end: different
+DME.
+
+Verification costs nothing and needs no cable: downshift with the clutch in and watch the tacho.
 
 ## 4. The constraint that applies to every single one of these
 
