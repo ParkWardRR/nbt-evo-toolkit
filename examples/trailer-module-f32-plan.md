@@ -4,7 +4,7 @@
 > [rear-view-camera.md](rear-view-camera.md) (the `6CP` / VO-recode hazard). This page is the
 > **runbook**: what to do, in what order, with the decision gates that can stop it early.
 >
-> **Car:** F32 428i, built 2015-11, retrofit NBT EVO ID6, aftermarket **Stealth Hitch** (concealed,
+> **Car:** F32 428i, built 2015-11, factory NBT EVO ID6, aftermarket **Stealth Hitch** (concealed,
 > chassis-mounted). **Rack:** Kuat **Sherpa 2.0**. **Goals, operator's priority order:** PDC silence
 > now · working lights later · possibly towing eventually.
 
@@ -41,7 +41,8 @@ Everything here is free and reversible. **Do not buy anything until Phase 0 is d
 **On the car (needs the ENET cable: OBD-II, ignition to terminal 15):**
 
 - [ ] `python -m capabilities.coding.tools.identify_btld --host <HU>` — confirm BTLD / live CAFD.
-      This car's HU is a **retrofit**, so don't assume it matches `00001EF6` @ `006.048.013`.
+      Don't assume it matches `00001EF6` @ `006.048.013` — the bundled coordinates came from one
+      unit on `007.051.002`, and this car has had years of dealer software updates since build.
 - [ ] `python -m capabilities.coding.tools.read_coding --host <HU> -o f32-baseline.ncd` — **the revert
       image.** Keep it.
 - [ ] `python -m capabilities.coding.tools.decode_coding f32-baseline.ncd --dg 3001 --dg 300A`
