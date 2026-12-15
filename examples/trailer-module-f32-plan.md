@@ -125,6 +125,16 @@ to buy a **separate lighting board** anyway. Both detection *and* legality then 
 - [ ] Verify part numbers **against your VIN in the EPC** — the numbers in
       [§5](trailer-module.md) are F30-sourced and **not confirmed for F32**.
 
+> **Checked on request (2026-12-15): `6853417`.** This is BMW **`71606853417`**, a member of the
+> **"AHM 4"** module family. Reseller listings present it as a **cross-reference** number,
+> interchangeable with `71606855562` / `6855562`, `71606856747` / `6856747`, `61359216475` / `9216475`
+> and others. Where dealer catalogues are specific they assign **`71606855562` to F20/F30** and
+> **`71606856747` to F01/F01 LCI**; **no source ties `71606853417` to an F32**, and **no result
+> mentions F32 at all.** Sellers' "fits F-series incl. F10/F20/F30" is a blanket claim, not a
+> catalogue entry. Combined with the **country-variant** trap and the **add-on-module-vs-AHM**
+> confusion ([§5](trailer-module.md)), an interchange list is not good enough here: **resolve the
+> number from your VIN in the EPC.**
+
 ### 2c · Coding
 
 - [ ] **`HO:K235`, not `VO:3AC`.** Two independent sources agree: the firmware gates
