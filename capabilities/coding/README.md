@@ -53,6 +53,7 @@ All read the shared `nbtevo` package (`pip install -e .` from the repo root).
 | `tools/identify_btld.py` | Read SVK → print BTLD, CAFD, VIN; look up the coding scheme | reads | no |
 | `tools/read_coding.py` | Dump the live coding datagroups to an NCD backup | reads | no |
 | `tools/decode_coding.py` | Decode an NCD (or a live read) into named settings via the definitions map | reads | no |
+| `tools/retrofit_candidates.py` | Invert the FA gates against a car's VO → which retrofits the HU already knows how to drive | no (local) | no |
 | `tools/recover_key.py` | Recover **your** signing key from **your** PSdZData | no (local) | **yes** |
 | `tools/sign_ncd.py` | Apply edits to an NCD and (re)compute the signature | no (local) | no |
 | `tools/write_coding.py` | Write a signed NCD to the car (full choreography) | **writes** | **yes** |
@@ -73,6 +74,9 @@ python -m capabilities.coding.tools.read_coding --host 169.254.104.13 -o backup.
 
 # 2b. See what that backup actually says (offline, no key, no car).
 python -m capabilities.coding.tools.decode_coding backup.ncd --dg 3001
+
+# 2c. Ask what this car could take: option gates the HU honours that the VO doesn't satisfy.
+python -m capabilities.coding.tools.retrofit_candidates --vo "3AG 508 609 676" --hardware-only
 
 # 3. Recover your own signing key (one time), then PROVE the signer works on your own data.
 python -m capabilities.coding.tools.recover_key --btld 00001FFD -o ~/.nbtevo/key.json
