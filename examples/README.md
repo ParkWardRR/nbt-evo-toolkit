@@ -6,6 +6,7 @@ real outcome on **your own** car, and points back at the capability docs for the
 | Example | What it activates | Capabilities combined |
 |---|---|---|
 | **[carplay.md](carplay.md)** | Apple CarPlay — the CarPlay **FSC** (`0x0143`) + the coding bit the firmware checks (`CARPLAY_SWT`) | [`fsc`](../capabilities/fsc/) + [`coding`](../capabilities/coding/) |
+| **[rear-view-camera.md](rear-view-camera.md)** | Rear-view camera on an F22 / F32 — which camera generations the HU can take (TRSVC / ICAM / ICAM2), the `CAM_ECU` + `CAMERA_SYSTEM` + `MACRO_RV_C` set, and why a G-series camera is **not** an upgrade path | [`coding`](../capabilities/coding/) (+ research method) |
 | **[vehicle_models/examples/blueprint/](../capabilities/vehicle_models/examples/blueprint/)** | A custom 3D car wiring up *every* feature — original geometry, materials, spinning wheels, roll-in, a Sin/Cos idle animation, a door, switchable lamps | [`vehicle_models`](../capabilities/vehicle_models/) (authoring layer) |
 
 > Same rules as everywhere in this repo: your own titled vehicle, local access only, no defeating

@@ -1,0 +1,301 @@
+# Worked example — upgrading the rear-view camera on an F22 / F32 (NBT EVO)
+
+> **Your own car only.** Rear-view camera is factory option **3AG**; surround view is **5DL**.
+> Nothing here defeats a safety, theft or emissions control, but the camera *is* a driver-assistance
+> display: a half-finished retrofit that shows a frozen or mirrored image is worse than no camera.
+> See [../LEGAL.md](../LEGAL.md).
+
+**The question this answers:** *can I fit a camera from a newer BMW to my F22 / F32 and code it in?*
+
+**Short answer:** you can fit a *newer* camera and it will work. You cannot get a *sharper picture*
+that way, because on an F-car the bottleneck is the head unit's **analog composite video input**,
+not the camera. The one coding value that bypasses that (`CAM_ECU = 25`, "Ethernet video") exists in
+your unit's firmware but has nothing to connect to on an F-chassis.
+
+This page splits that into: what the video path physically is (§1), which camera generations exist
+and which your car can take (§2), what the HU coding map actually offers (§3), what a newer camera
+buys you and what it doesn't (§4), and the read-only order of work before you buy a part (§5).
+
+Mechanism lives in [`coding`](../capabilities/coding/); the method for anything below that is marked
+unverified is [investigation-playbook.md](../docs/investigation-playbook.md).
+
+---
+
+## 0 · Confidence, up front
+
+This page mixes three grades of evidence. They are labelled inline; don't collapse them.
+
+| Grade | Means | Where it comes from |
+|---|---|---|
+| **firmware** | read out of the NBT EVO's own CAFD/binaries | this repo's [coding definitions](../capabilities/coding/definitions/cafd_00001ef6_definitions.md), CAFD `00001EF6` @ `006.048.013` |
+| **third-party doc** | a retrofit vendor's pinout or schematic | cited, and **not** BMW's — re-check against ISTA/WDS for your VIN |
+| **field report** | owners on forums who did it | directionally useful, mutually contradictory, **never** a wiring authority |
+
+Everything firmware-grade below was derived on software line `007.051.002`. Re-read your own SVK
+first — see [versioning.md](../docs/versioning.md).
+
+---
+
+## 1 · The video path is the ceiling
+
+### 1.1 What the F-series head unit's connector carries
+
+The NBT EVO main connector on an F-chassis presents **two differential analog composite (FBAS)
+video inputs**:
+
+| Pins | Signal | Used for |
+|---|---|---|
+| 26 / 27 / 28 | FBAS Shield / FBAS (−) / FBAS (+) — *"BASEPLATE"* | camera wired **direct** to the HU |
+| 21 / 23 / 24 | FBAS (+) / FBAS Shield / FBAS (−) — *"TRSVC"* | camera **control module** feeding the HU |
+
+*Grade: third-party doc* — from the
+[Fxx NBT retrofit adapter schematic](https://www.bmwcustomretrofit.com/Manuals/FXX%20NBT%20Retrofit%20Adapter%20Brief%20Overview%20and%20Schematic%20Diagrams%20edition%202.pdf)
+(Table 3a). Its scope is F01/F07/F10/F25 CIC→NBT, so treat the pin **numbers** as a starting point
+for your F22/F32, not gospel: field reports disagree about neighbouring pins (pin 18 is reported as
+MIC 2, not video, on NBT EVO —
+[bimmerfest](https://www.bimmerfest.com/threads/need-help-with-oem-retrofit-rear-camera-on-f30-after-upgrade-to-nbt-evo-id6.1395674/),
+[f10.5post](https://f10.5post.com/forums/showthread.php?t=1533867)). **Pull the wiring diagram for
+your own VIN before you crimp anything.**
+
+Both inputs are **composite**. That caps the picture at standard definition (≈720×480i NTSC /
+720×576i PAL) after the HU's video decoder — whatever sensor is behind the lens.
+
+### 1.2 The digital path exists in firmware, but not on your car
+
+Your unit's coding map does know a non-analog camera path:
+
+```
+3001/4/11111111b — CAM_ECU — "Camera module video connection"
+   1  Analog input 1, rear screens too
+   5  Via video switch, input 1
+  11  Analog input 1, no rear screens
+  25  Ethernet video          <-- the digital path
+ 255  None
+```
+*Grade: firmware* ([definitions](../capabilities/coding/definitions/cafd_00001ef6_definitions.md),
+token `CAM_ECU`, gate `3AG` / `609`, source firmware-trace.)
+
+`25` is the value G-series retrofits pair with `CAMERA_SYSTEM = icam2_rvc`
+([G30 guide](https://agenciaobi.com.br/elm1/bmw-retrofit-coding.html),
+[G01 X4 thread](https://x3.xbimmers.com/forums/showthread/2108753/rear-camera-installation-g01-x4) —
+*field report*). So the HU's software can take a digital camera feed.
+
+What it has nowhere to take it **from** on an F-car:
+
+- The NBT EVO housing has exactly **one OABR (automotive Ethernet) connector**, and the F-series
+  retrofit schematic lists it as *"OABR connector; Telematic Communication Box 2 (TCB2) connection"*
+  — Table 2, index 7 (*third-party doc*). It is not a camera port on this chassis.
+- F-owners who set `icam2_rvc` report a **black screen**
+  ([bimmerfest DE](https://www.bimmerfest.com/threads/f25-lci-2016-reverse-camera-retrofit-coding-issues.1437945/?tl=de):
+  *"icam2_rvc war leider der falsche Wert (Bildschirm schwarz)"*; same on a
+  [G01](https://x3.xbimmers.com/forums/showthread/2108753/rear-camera-installation-g01-x4)) —
+  *field report*.
+
+**Conclusion:** a G-series **ICAM2** camera is not a realistic F22/F32 upgrade. The coding value is
+a red herring: it's there because one CAFD serves both F- and G-series applications of the NBT EVO.
+
+---
+
+## 2 · The three camera generations, and which one fits
+
+| | **TRSVC** | **ICAM** | **ICAM2** |
+|---|---|---|---|
+| Era | ≈2012–2017 | ≈2017 onward (F15/F25/F48 first) | G-series |
+| Topology | separate control module in the footwell, camera → module → HU | no module; smart camera direct to HU + K-CAN | own coded ECU (has its own CAFD in E-Sys) |
+| Video to HU | FBAS (pins 21/23/24) | FBAS (pins 26/27/28) | digital / `CAM_ECU=25` |
+| On an F22/F32 | native, if 3AG/5DL ordered | **the realistic upgrade** | not wired for it |
+
+Sources: generation framing and the "intelligence built into the camera lens itself" characterisation
+from [Prolazo](https://www.prolazo.com/chassis/f10) (*vendor page*); ICAM2-as-its-own-ECU from
+[bimmerfest DE](https://www.bimmerfest.com/threads/f25-lci-2016-reverse-camera-retrofit-coding-issues.1437945/?tl=de)
+(*field report*).
+
+**Why BMW switched, and why it matters to you:** the change was driven by **bus topology, not video
+quality**. A field report on a 2017 F34 puts it plainly: the old TRSVC hung off K-CAN1, which stopped
+existing there from 07/2017, so ICAM was moved to K-CAN2
+([bimmerfest DE](https://www.bimmerfest.com/threads/f25-lci-2016-reverse-camera-retrofit-coding-issues.1437945/?tl=de)).
+
+That is also the **main F22-specific blocker**. Multiple owners report the F22's FEM speaks **K-CAN3**
+where a TRSVC module expects **K-CAN1**
+([bimmerfest](https://www.bimmerfest.com/threads/help-reverse-camera-retrofit-3ag.1325661/),
+[bimmerpost](https://f30.bimmerpost.com/forums/showthread.php?t=1279783) — *field report*, and one
+thread reports taillight faults from tapping FEM A173\*8B pins 51/52). **Verify your own FEM's K-CAN
+assignment from the wiring diagram, not from this page.**
+
+**Parts, for orientation only.** The F22/F32-era 3AG camera is **66539240351** (supersedes
+66539216283 / 66539191224), listed by retailers for F22, F30, F32, F10, F01 and also used in top-view
+cars ([ECS](https://www.ecstuning.com/b-genuine-bmw-parts/rear-view-camera/66539240351/),
+[antparts](https://www.antparts.com/products/bmw-reversing-camera-66539240351-for-f30-f32-f34-f36-f10-f07gt-e70-e71-rear-view-trunk-lid-backup-camera/)).
+Retailer fitment lists contradict each other; **confirm against your VIN in the EPC**, not a listing.
+ICAM retrofit looms are sold specifically for F20/F30/F15/F25/F48
+([emtronika](https://emtronika.com/en/wiring/381-BMW-ICAM-NBT-EVO-reverse-camera-retrofit-wiring-F20-F30-F15-F25-F48-F55.html))
+while ICAM2 kits are sold for G11/G30/G01/F48
+([emtronika](https://emtronika.com/en/backup-cameras/411-icam2-bmw-reverse-parking-rear-view-camera-retrofit-kit-evo-x1-5-7-g11-g30-g01.html))
+— that split is itself evidence for §1.2.
+
+---
+
+## 3 · What your head unit's coding map actually offers
+
+All *firmware*-grade, CAFD `00001EF6`. Coordinates are `datagroup/byte/mask` — see
+[coding/04-definitions.md](../capabilities/coding/04-definitions.md).
+
+### 3.1 The ones you must get right
+
+| Coordinate | Token | What it does |
+|---|---|---|
+| `3001/4/11111111b` | `CAM_ECU` | how the camera's video is wired (§1.2). F-cars: `1` / `11` (analog in 1, with/without rear screens) or `5` (via video switch) |
+| `3001/61/00001111b` | `CAMERA_SYSTEM` | which camera system: `0` none · `1` top/surround service · `2` iCam RVC · `3` iCam high-end · `4` iCam2 RVC · `5` iCam2 high-end |
+| `3001/16/00000100b` | `MACRO_RV_C` | master "rear-view camera fitted" — enables camera display + PDC overlay. Gate: **3AG** |
+| `3001/18/00010000b` | `VIDEO_WATCHDOG_REARVIEW` | signal-loss watchdog on the rear camera feed. Gate: always |
+| `3001/3/00001000b` | `MACRO_PDC` | PDC fitted. Gate: 508 / 5DP / 507 |
+
+Field reports converge on `CAM_ECU = 11` + `CAMERA_SYSTEM = trsvc` as the stock F-series 3AG
+combination, with `icam_rvc` as the fix when the picture *"cuts away every second"*
+([bimmerfest](https://www.bimmerfest.com/threads/help-reverse-camera-retrofit-3ag.1325661/),
+[cartechnology](https://www.cartechnology.co.uk/showthread.php?tid=51091&pid=448996)). Two warnings
+from the same threads: a **VO/FA recode re-defaults `CAMERA_SYSTEM` to TRSVC**, so re-apply the FDL
+value afterwards; and the camera needs a **power cycle** after coding before it reports in.
+
+### 3.2 The interesting ones — newer-camera features the HU already knows
+
+These are the actual reason to care about a newer camera. All exist in your unit's map; **none is
+verified to work on an F22/F32** — they are candidates for
+[apply-observe-revert](../capabilities/coding/05-apply-observe-revert.md), not instructions.
+
+| Coordinate | Token | What it claims to do |
+|---|---|---|
+| `3001/64/01000000b` | `ICAM_PBA` | **Panoramic Back-view Assist** — the wide "panorama" rear view, via the iCam camera |
+| `3001/64/10000000b` | `ICAM_SBA` | Side-view Back-view Assist |
+| `3001/65/00000001b` | `ICAM2_CAMERA_SELECTOR` | camera source selector for multi-camera iCam2 setups |
+| `3001/65/00000010b` | `ICAM2_HELLIGKEIT_KONTRAST` | user-adjustable brightness/contrast for the camera display |
+| `3001/66/00100000b` | `REARVIEW_REGULATION` | regulatory display mode (mandatory-display markets) |
+| `3001/52/11111111b` | — | camera legal disclaimer screen |
+| `3000/15/00000001b` | `X_VIEW` | X-View 360°/3D surround view on the HU display |
+| `3000/30/01000000b` | `REMOTE360` | remote/external 360° surround camera |
+| `3001/24/00010000b` | — | car-wash button in the parking & camera menu |
+
+`ICAM_PBA` is the single best coding-only experiment on this list: it is an **iCam** feature (not
+iCam2), so it's the one that plausibly rides on an F-series analog ICAM camera. Pair it with
+`CAMERA_SYSTEM = 2` or `3`.
+
+### 3.3 Surround view (5DL) — what it would need
+
+| Coordinate | Token |
+|---|---|
+| `3001/16/00001000b` | `MACRO_SV_C` — side-view camera fitted |
+| `3001/16/00010000b` | `MACRO_K_C` — camera system active |
+| `3001/15/11111111b` | top-view display panel width (400 / 440 / 520 px) |
+| `3001/18/00001000b` / `00100000b` | side-view / top-view video watchdogs |
+
+Hardware, not coding, is the wall here: cars without factory 5DL lack the **mirror housings and
+bumper mounts** for the side and front cameras and the factory wire routes
+([bimmerpost F30 DIY](https://f30.bimmerpost.com/forums/showthread/1130598/diy-f30-surround-view-retrofit/page/2)).
+One F30 owner ran top-view **without** the side cameras — it worked, with silent logged faults
+(*field report*). Plus the same K-CAN problem as §2.
+
+### 3.4 A trap worth knowing
+
+`3001/21` … `3001/28` are the `VEH_DIM_*` car-size bytes (reference point to front / rear / rear axle,
+width without mirrors). They look exactly like the knobs you'd want for tuning dynamic-guideline
+geometry. **They have no reader in this build.** The repo's firmware trace found no accessor in
+`EarlyVideoApp` or `EarlyICam2App` for EXBOX bytes 21–28; the HMI's 3D car takes its size from
+`widget/variantregistry.pbvar` instead. Changing them is expected to do nothing. *Grade: firmware.*
+
+---
+
+## 4 · So what does a newer camera actually buy you?
+
+**Not resolution.** Through pins 26/27/28 or 21/23/24, you get composite SD. A 720p sensor behind the
+lens is downsampled to NTSC/PAL before the HU ever sees it. Retailer "720p" specs on aftermarket
+G30 cameras are not a claim about what reaches your screen.
+
+**What it can buy you:**
+
+- **Optics and sensor.** Low-light performance, dynamic range (bright sky over a dark garage ramp),
+  smear, and lens field of view are all camera-side and survive the analog path. This is the real
+  gain and it is genuinely worth having on a 2014-era camera.
+- **`ICAM_PBA` / panorama view**, *if* §3.2 pans out on your car.
+- **Bus sanity.** On a late-build F-car whose FEM no longer has K-CAN1, an ICAM camera is the
+  *supported* part and a TRSVC module is the one fighting the topology.
+
+**What it costs you:** the HU-side overlays — dynamic guidelines, PDC graphics, the parking view —
+are rendered by the head unit from steering angle, not by the camera (`EarlyVideoApp` /
+`EarlyICam2App`, whose video-source bytes index `CPVideoRouting::getRoute`'s 26-row route table; see
+[architecture.md](../docs/architecture.md)). Changing cameras changes the picture inside the frame,
+not the graphics drawn over it.
+
+**The honest recommendation:** if the goal is a *better-looking* reverse image on an F22/F32, the
+ceiling is set by the HU, and the money is better spent on the camera's optics than on chasing a
+G-series part number. If the goal is *getting a factory camera working at all*, §3.1 plus the right
+loom for your K-CAN topology is the whole job.
+
+---
+
+## 5 · Order of work — all reads, no parts, no risk
+
+Do these **before** buying anything. Every step is non-destructive.
+
+1. **Confirm the platform and build.**
+   ```
+   python -m capabilities.coding.tools.identify_btld --host <HU>
+   ```
+   Prints BTLD + live CAFD. If the CAFD isn't `00001EF6` at a layout listed in
+   [versioning.md](../docs/versioning.md), the §3 coordinates need regenerating from *your* CAFD
+   ([coding/04](../capabilities/coding/04-definitions.md)) — the tokens carry, the coordinates may not.
+
+2. **Back up and dump current coding.**
+   ```
+   python -m capabilities.coding.tools.read_coding --host <HU> -o f32-baseline.ncd
+   ```
+   This is your one-command revert, and it tells you what `CAM_ECU`, `CAMERA_SYSTEM`, `MACRO_RV_C`
+   and `MACRO_PDC` are **right now**. Do it for both cars; they will differ.
+
+3. **Read the FA/VO.** Which of **3AG**, **5DL**, **507**, **508**, **5DP** does each car actually
+   carry? Most of §3 is FA-gated — the HU ignores a bit whose option isn't in the order. 5DL
+   retrofit kits are routinely sold requiring 507 or 508 as a prerequisite.
+
+4. **Read DTCs** on HU, FEM and (if present) TRSVC/ICAM. A camera that "doesn't work" often has
+   already told you why.
+
+5. **Pull the wiring diagram for each VIN.** Specifically: which K-CAN the FEM uses, and whether
+   pins 21/23/24 and 26/27/28 on the HU connector are populated. §1.1's pin numbers are third-party
+   and F01/F10-scoped — this step is what makes them trustworthy or not for your car.
+
+6. **Only then** decide between: recode what's already fitted (§3.1), fit a newer ICAM camera (§2),
+   try the panorama bit (§3.2), or leave it alone.
+
+---
+
+## 6 · If you change coding, change it like an experiment
+
+Rear-view camera coding is the textbook case for
+[coding/05 — apply, observe, revert](../capabilities/coding/05-apply-observe-revert.md), because
+whether a bit does anything depends on hardware the map cannot see:
+
+- Stage the revert (`f32-baseline.ncd`) **before** the first write.
+- Change **one** thing. `CAMERA_SYSTEM` and `CAM_ECU` interact; moving both at once tells you nothing.
+- Decide in advance what failure looks like: black screen, picture that cuts out once a second,
+  "rear view cam defect" message, or HMI freeze — all four are reported outcomes.
+- **Power-cycle** between writes. The camera doesn't re-enumerate without one.
+- Re-apply `CAMERA_SYSTEM` after **any** VO/FA recode; it re-defaults to TRSVC.
+- If it breaks, revert first, investigate second. `EarlyVideoApp` / `EarlyICam2App` log their coding
+  reads with `<EarlyVideo>`-prefixed lines — snapshot the log **before** the reset
+  ([hmi-debugging.md](../docs/hmi-debugging.md)).
+
+---
+
+## Open questions
+
+Honest gaps, for whoever picks this up next:
+
+1. **Does `ICAM_PBA` do anything on an F-chassis with an analog ICAM camera?** Nobody has reported
+   trying it. Cheapest high-value experiment on this page.
+2. **Is there any route to feed `CAM_ECU = 25` on an F-car?** The firmware path exists. Whether the
+   HU's OABR port can be re-tasked from TCB2 to camera video is unknown — it would need the route
+   table in `CPVideoRouting::getRoute` read out to answer properly
+   ([investigation-playbook.md](../docs/investigation-playbook.md)).
+3. **What actually separates `CAMERA_SYSTEM` `2`/`4` (RVC) from `3`/`5` (high-end)?** No source,
+   firmware or field, explains it. Visible in the map, unexplained.
+4. **F22 K-CAN3 vs K-CAN1** — asserted repeatedly in forums, never with a diagram. Settle it from
+   ISTA for a specific VIN.
