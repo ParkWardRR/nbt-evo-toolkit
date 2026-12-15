@@ -119,8 +119,10 @@ to buy a **separate lighting board** anyway. Both detection *and* legality then 
 
 ### 2b · Parts
 
-- [ ] **AHM** — correct part number **and country variant**. A wrong variant caused brake-light faults
-      until recoded. Beware *add-on* modules that connect to an AHM rather than being one.
+- [ ] **AHM `71606884357`** (§2b.3) — and confirm **country variant**; a wrong variant caused
+      brake-light faults until recoded. Beware *add-on* modules that connect to an AHM rather than
+      being one.
+- [ ] **Module holder `66336854515`** and **loom `71602289552`** — see the full list in §2b.4.
 - [ ] **Trailer socket with switch** + harness AHM→socket. Per Gate 0 this must physically mount.
 - [ ] Verify part numbers **against your VIN in the EPC** — the numbers in
       [§5](trailer-module.md) are F30-sourced and **not confirmed for F32**.
@@ -207,12 +209,71 @@ The detachable group supplies the socket side Phase 2 needs:
 | `71606795381` | Hex nut M12×1.5 (×4) |
 | `71601246076` / `71601094998` / `71601134422` | Ball cap / blind plug / key cap |
 
-> ⚠️ **No wiring harness in either group.** Neither page lists a *Kabelsatz* / "retrofit kit,
-> electrical" / *Nachrüstsatz*. The nearest entries are "Repair kit for power socket"
-> (`71606781860`, `71606875018`) in the swiveling group. **The harness AHM→socket→car is a separate
-> group this catalogue didn't link** — find it before ordering, or you'll have a module and a socket
-> with nothing joining them. Candidates seen elsewhere and *unconfirmed for F32*: `71602289552`,
-> `71606796696`, `71602289549`.
+Neither page lists a harness — the equipment-parts group covers hitch hardware only. **The loom is a
+separate *Nachrüstsatz* (retrofit kit), in a different catalogue section.** Found: §2b.3.
+
+### 2b.3 ✅ The loom exists — `71602289552`, and it names its own companions
+
+**`71602289552` — "Cable set towing hitch, 13 pole"**, listed as fitting **F30, F30 LCI, F31, F31 LCI,
+F32, F32 LCI, F36, F36 LCI** ([schmiedmann](https://www.schmiedmann.com/en/product/1984317-new?product=71-60-2-289-552)).
+**F32 is explicitly in the fitment list.** BMW's own retrofit instructions name `71 60 2 289 552` as
+the *"retrofit kit for electrical attachments, detachable trailer coupling"* and state the instructions
+are **valid for vehicles from 3/2014** — your car is **11/2015**, so it qualifies. The guide describes
+a *"retrofit cable set A"* that attaches to the vehicle's existing harness, with a branch to the
+control unit.
+
+**It also tells you what else to buy.** The listing states these are required and sold separately:
+
+| Part | What | Note |
+|---|---|---|
+| **`71606884357`** | **Control unit** | the AHM the F32 cable set is paired with |
+| **`66336854515`** | **Module holder** | new — not in either equipment group |
+
+> ### ⚠️ Correction: the control unit is `71606884357`, not `889589`
+>
+> §2b.1 reasoned from date windows alone and put `71606889589` / `63119463373` forward as "current".
+> That was a guess from a catalogue column. **Three sources now converge on `71606884357` instead:**
+> it is in the F32 group (§2b.1), it is the control unit an F30 retrofit thread used
+> ([§5](trailer-module.md)), and it is the one the **F32-listed cable set names as its companion**.
+> Pairing evidence beats a date range. **Buy against `71606884357`.**
+>
+> Note also the supplement column in §2b.1: `884357` carries **both "E" and "AAG-01"**, while `889589`
+> carries **AAG-01 only**. Those markers evidently distinguish variants, which is a further reason not
+> to treat the list as interchangeable by date.
+
+**On `71606889589` specifically**, since it was asked about: sellers list it as superseded by
+**`63119463372`** ([getbmwparts](https://getbmwparts.com/oem-parts/bmw-control-unit-for-trailer-hitch-71606889589),
+[bimmerworld](https://www.bimmerworld.com/Lighting/Control-Unit-for-Trailer-Lights-63119463372.html)),
+and one dealer page gives its fitment as **428i, 428iX, 430i, 430iX, 435i, 435iX, 440i, 440iX, X3, X4**
+([bmwnorthwest](https://parts.bmwnorthwest.com/p/BMW__/Control-unit-for-trailer-hitch-AAG-01/73229644/71606889589.html))
+— so **428i is a listed application** and it is not a wrong-family part like `853417` was. It is
+plausibly a valid alternative. But two cautions: seller fitment lists for this family contradict each
+other badly (others tie `63119463372` to X5/X6 only), and note that bmwfans listed
+**`63119463373`** in the F32 group while sellers name **`63119463372`** as the supersession — **two
+numbers one digit apart**, which is either two variants or a transcription error in one of the
+sources. Don't resolve that from a web page; resolve it at a dealer parts counter with the VIN.
+
+### 2b.4 The assembled F32 shopping list
+
+Everything below is **F32-listed** except where marked. This is the set to price, not individual parts.
+
+| Role | Part |
+|---|---|
+| Loom / electrical retrofit kit | **`71602289552`** (13-pole; from 3/2014) |
+| Control unit (AHM) | **`71606884357`** |
+| Module holder | **`66336854515`** |
+| Hitch w/ detachable ball | `71606855719` — *only valid with* `71606878215` (×2) |
+| Removable ball | `71606858970` |
+| Plug-in socket | `61131378999` + holder `71606876237` |
+| 13→7 adapter | `61136942997` (only if your rack/board is 7-pin) |
+| Fixings | `71606795381` ×4 (M12×1.5); caps `71601246076` / `71601094998` |
+
+**Aftermarket alternative:** dedicated wiring kits for *"BMW 3er F30/F31/F34, 4er F32/F33/F36 ab
+03.14"* exist from towbar specialists
+([telfordtowbars](https://telfordtowbars.co.uk/shop/wp-content/uploads/2021/10/BW02407-BMW-3er-F30-F31-F34-4er-F32-F33-F36-ab-03-14-web.pdf),
+[towbarsdirect](http://www.towbarsdirect.co.uk/images/19020528%203%20Series%204%20Series.pdf)) — cheaper,
+but they generally do **not** give you the AHM's trailer-detect, which is the thing goal 1 depends on
+([§4.3](trailer-module.md) — a Westfalia kit reportedly never suppresses PDC).
 
 ### 2c · Coding
 
@@ -282,8 +343,11 @@ do differently when it arrives is 2a — pick the board so the AHM can see it.
    offered the option and **no US factory tow rating was found** — Europe/Australia rate the F32 at
    roughly 745-750 kg unbraked / 1600-1800 kg braked, the US at nothing. That gap is a legal and
    insurance question for goal 3, not just a parts question.
-4. **That the missing wiring harness exists as an orderable kit for this car.** Neither catalogue
-   group lists one (§2b.2). Unresolved.
+4. **~~That the missing wiring harness exists~~ — RESOLVED.** `71602289552` is F32-listed and BMW's
+   own instructions cover it from 3/2014 (§2b.3). What is *not* confirmed is whether the kit's
+   contents suffice: one forum user who checked found the only harness inside was a short cable to
+   the deployment switch, and read the rest as an extension of the main loom. Nobody has posted an
+   official contents breakdown.
 5. **That F30 procedures carry to an F32.** No F32 or F22 retrofit case is documented anywhere
    I searched.
 6. **That the retrofit HU's CAFD matches this repo's coordinates.** Phase 0 step 1 checks it.
