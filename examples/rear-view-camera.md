@@ -163,7 +163,63 @@ from the car*:
 that car the question in the page title is literally the right one: **upgrading** an existing camera,
 with the FA gates for `MACRO_RV_C`, `MACRO_PDC` and `CAM_ECU` already satisfied.
 
-### 2.1.1 ⚠️ Conflicting evidence on `6CP` — resolve before any VO recode
+### 2.1.1 "TRSVC → ICAM" means two different things — only one of them costs money
+
+This phrase is all over the forums and it conflates a **coding change** with a **hardware swap**. They
+have completely different cost, risk and evidence.
+
+**(a) The coding change — `CAMERA_SYSTEM` `trsvc` (`01`) → `icam_rvc` (`02`).** Same camera, same
+wiring, one FDL value. Free, instantly revertible, and it is a **well-attested fix**, not a mod. The
+symptom it fixes is specific: the camera image **cuts out about once a second**. An F22 LCI owner
+reports that cars built **before 03/2018** have the camera mode defaulted to TRSVC after coding, that
+this produces exactly that flicker, and that changing it to ICAM in FDL fixes it
+([bimmerfest](https://www.bimmerfest.com/threads/help-reverse-camera-retrofit-3ag.1325661/) — *field
+report*; values `none=00, trsvc=01, icam_rvc=02` per
+[bimmerfest](https://www.bimmerfest.com/threads/hu-nbt2-rear-camera-fdl-coding.1427786/)).
+
+**(b) The hardware swap — fit an actual ICAM camera and loom.** Parts, labour, and per §2 the two are
+*not interchangeable*: different camera, different wiring. This is the expensive reading.
+
+> **A coding value is not evidence of a module.** `CAMERA_SYSTEM = trsvc` does **not** mean a TRSVC
+> control module is fitted. On a `3AG`-only car the camera wires straight to the head unit and there is
+> no module at all — the coding value is simply often left at `trsvc`, wrongly. Posters converge on
+> this: *TRSVC is set only when you have top view cameras*, and a camera wired directly to the HU
+> should be on `icam_rvc`
+> ([bimmerfest](https://www.bimmerfest.com/threads/help-reverse-camera-retrofit-3ag.1325661/)).
+
+**Which makes a concrete, testable prediction for the F32.** It has `3AG` and **no `5DL`** (§2.1) — so
+there is no top/side camera, hence almost certainly no TRSVC module, hence its *correct*
+`CAMERA_SYSTEM` is probably **`icam_rvc`, not `trsvc`**. If that car's camera currently flickers,
+cuts out, or shows "camera failure", change (a) is the first thing to try and it costs one coding
+write. Read the value first (§5 step 2) — it may already be right.
+
+**Has anyone done it on an F22 or F32 specifically?**
+
+- **(a) coding-only: yes** — the F22 LCI build-date report above is the closest match to your cars.
+- **(b) hardware swap: no documented case found on either body.** The ICAM swap reports are F30/F31
+  (same platform generation, different shell). One search explicitly turned up *no* report from anyone
+  who documented the full swap end to end. Treat (b) as unproven on an F22/F32.
+
+**Build date gates (b), and the sources conflict on the bus.** One poster says cars **before 07/2017**
+have K-CAN1 on FEM pins 51/52 *so you can use ICAM1*, and that 07/2017–03/2018 cars need a different
+FEM ([f30.bimmerpost](https://f30.bimmerpost.com/forums/showthread.php?t=1938618)). That cuts against
+the account in §2 that TRSVC needs K-CAN1 while ICAM moved off it — the sources genuinely disagree
+about which generation wants which bus, and **neither is backed by a diagram.** On build date alone:
+the F32 (**2015-11**) is comfortably pre-07/2017; the F22 (2017) needs its exact build month checked.
+
+Also flagged by the same poster: the **similar-looking F15 ICAM part reportedly won't work**. Note
+that the 08/2016 retrofit adapter in §2 advertised F15-ICAM support on pre-LCI Fxx cars — but it did
+so *through an adapter doing protocol conversion*, so both claims can hold. Don't buy an F15 part for
+a direct install on this evidence.
+
+**Claimed upside of (b),** from one poster: cheaper than TRSVC, no module, single cable, easier
+install, and *"better quality than TRSVC 2"*
+([bimmerfest](https://www.bimmerfest.com/threads/help-reverse-camera-retrofit-3ag.1325661/)). The
+picture-quality claim is one person's unquantified impression, and §1's composite ceiling still
+applies. The install-simplicity claims are credible and matter mainly to someone starting from nothing
+— which, on the F32, you are not.
+
+### 2.1.2 ⚠️ Conflicting evidence on `6CP` — resolve before any VO recode
 
 Every camera-retrofit guide in §2's sources opens with: **add `3AG` to the VO/FA and recode.** Whether
 that is safe here turns on `6CP`, and the two available sources disagree:
@@ -284,7 +340,7 @@ iCam2), so it's the one that plausibly rides on an F-series analog ICAM camera. 
 | `3001/18/00001000b` / `00100000b` | side-view / top-view video watchdogs |
 
 **On the F32 this section is dead on arrival**: its VO has no `5DL` *and* no `5DP` (§2.1), so these
-bits are FA-suppressed, and enabling them would need the VO recode §2.1.1 says to avoid. Treat 5DL as
+bits are FA-suppressed, and enabling them would need the VO recode §2.1.2 says to avoid. Treat 5DL as
 out of scope for that car unless you decide to take the VO question on deliberately. The F22's VO is
 not yet decoded.
 
@@ -331,9 +387,12 @@ not the graphics drawn over it.
 **The honest recommendation:** if the goal is a *better-looking* reverse image on an F22/F32, the
 ceiling is set by the HU and there is no camera part number that lifts it — the upgrade is worth
 doing only for optics, and the gain is unquantified (above). If the goal is *getting a factory camera
-working at all*, §3.1 plus the right loom for your K-CAN topology is the whole job. The best
-value-for-effort on this page is neither: it's §3.2's `ICAM_PBA`, which costs one coding write and a
-revert.
+working at all*, §3.1 plus the right loom for your K-CAN topology is the whole job.
+
+**The best value-for-effort on this page is neither, and both candidates are coding writes:**
+`CAMERA_SYSTEM` → `icam_rvc` on the F32 (§2.1.1 — likely the *correct* value for a `3AG`-without-`5DL`
+car, and the known fix if its picture flickers), and §3.2's `ICAM_PBA`. Each costs one write and a
+revert. Exhaust those before spending anything on hardware.
 
 ---
 
@@ -389,7 +448,7 @@ whether a bit does anything depends on hardware the map cannot see:
 
 - **FDL coding only — do not add `3AG` to the VO and recode.** On the F32 there is no need: `3AG` is
   already in the VO and the gates are satisfied (§2.1). On both cars there is also an unresolved
-  `6CP`/CarPlay risk in doing so (§2.1.1). FDL avoids the question entirely.
+  `6CP`/CarPlay risk in doing so (§2.1.2). FDL avoids the question entirely.
 - Stage the revert (`f32-baseline.ncd`) **before** the first write.
 - Change **one** thing. `CAMERA_SYSTEM` and `CAM_ECU` interact; moving both at once tells you nothing.
 - Decide in advance what failure looks like: black screen, picture that cuts out once a second,
@@ -421,7 +480,11 @@ Honest gaps, for whoever picks this up next:
    that car.
 6. **Does the F22's VO contain `3AG` / `508` / `5DP`?** Undecoded — mdecoder's free tier allows one
    VIN per day (§2.2). Either retry the decoder, or read the FA from the car.
-7. **Is `6CP` in the F32's stored FA or only in BMW's VO record?** (§2.1.1) The decoder says present;
+7. **Which bus does each camera generation actually want?** (§2.1.1) One account has TRSVC needing
+   K-CAN1 and ICAM moving off it; another has pre-07/2017 cars keeping K-CAN1 on FEM pins 51/52
+   *so that* ICAM1 can be used. Neither comes with a diagram. This is the single most-repeated and
+   least-evidenced claim in the whole area.
+8. **Is `6CP` in the F32's stored FA or only in BMW's VO record?** (§2.1.2) The decoder says present;
    a prior car read said absent. Both can be true if the retrofit updated one and not the other. Does
    not block anything on this page — the F32 needs no VO change — but it must be settled before any
    future VO recode.
