@@ -165,6 +165,68 @@ the rear graphic without stopping the sound, and would break normal PDC display 
 levers are the **PDC-off button** (per drive), coding the **PDC/FEM module** (a different ECU, outside
 this repo), or the AHM's trailer-detect signal (§3, VO recode).
 
+#### 4.2 How trailer detection actually works — and the LED trap
+
+A forum post quoting **BMW technical documentation** gives the mechanism
+([bimmerfest](https://bimmerfest.com/forums/showthread.php?t=705279)):
+
+> the module flags a trailer when **at least two loads (cold measurement)** are detected at the
+> lighting outputs. The **trailer socket switch status** also factors in, and if the signal is not
+> considered plausible a **fault entry** is made in the trailer module.
+
+So detection is **two things**: a measured electrical **load on at least two lighting circuits**, plus
+the **socket's own switch**. That is what "detecting a trailer plug" means in practice — it is not a
+simple continuity or presence pin. Which leads straight to the trap:
+
+> ⚠️ **LED rack lights are frequently NOT detected.** Multiple F- and E-series owners report the same
+> failure: LEDs *"don't draw enough current to allow the circuit to think that there is a bulb in the
+> circuit"*, and one found that **all-LED lights worked but the module never registered them as a
+> load, so trailer mode never engaged**
+> ([bimmerfest](https://www.bimmerfest.com/threads/bmw-factory-hitch-harness-and-led-trailer-lights.359855/)).
+
+**This matters more to you than to a caravan owner.** A modern bike rack is almost certainly all-LED.
+So the chain *plug in the rack → AHM detects → PDC goes quiet* can break at the first link, and you'd
+have bought the module and the socket and still be listening to the beeping.
+
+The workaround is **load resistors** (posters suggest 2 × 21 W across the lighting circuits, wired to
+the indicator wire and to earth) — with an important sting: another poster warns that resistive loads
+at the plug *"can actually prevent the detection & reporting of a taillight failure even while
+activating functions like stability control and PDC silencing."* **You'd be trading lamp-failure
+monitoring for PDC silence.** Both are *field reports*; no resistor spec here is verified.
+
+**Check before buying:** does your rack draw enough on two circuits, or is it all-LED? That single
+question decides whether the OEM path delivers goal 1 at all.
+
+#### 4.3 Has anyone actually done it? Yes — and the firmware gate predicted the right code
+
+Several owners report **working PDC suppression** after an AHM retrofit, and the detail matters:
+
+- **`HO:K235` is what works for a retrofit hitch.** One owner reports the **PDC disables, the car knows
+  the trailer is attached, and all trailer lights work**. Another found **`VO:3AC` plus `HO:K235` did
+  not work**, and coding **`HO:K235` alone** did
+  ([bimmerpost](https://f30.bimmerpost.com/forums/showthread.php?t=1286450),
+  [bimmerpost](https://f30.bimmerpost.com/forums/showthread.php?t=1827537) — *field report*).
+  **This independently confirms §1**: the firmware gate on `MACRO_TRAILER_COUPLING` is **235**, and the
+  field reports say `235` works where `3AC` doesn't. Two unrelated sources, same answer.
+- **`REM` is the module that switches PDC off.** On an F31, coding AHM + REM with `3AC` in the VO
+  disabled the PDC, and *the REM coding was the step that switched it off*
+  ([bimmerpost](https://f30.bimmerpost.com/forums/showthread.php?t=1577245)). Accessible route named by
+  one owner: **BimmerCode → rear electronic module → PDC → trailer-operation deactivation**
+  ([bimmerpost](https://f30.bimmerpost.com/forums/showthread.php?t=1286450)).
+  This pins down §4.1's negative result from the other side: the lever exists, it's just in **REM**,
+  not the head unit.
+- **An aftermarket kit may never suppress PDC.** One post states flatly that a **Westfalia retrofit kit
+  will not shut off the PDC**, and suggests using the PDC button instead
+  ([bimmerpost](https://f30.bimmerpost.com/forums/showthread.php?t=1286450)). Directly relevant to a
+  Stealth Hitch (§6).
+- **Known side effects:** trailer lamp-fault warnings disappeared at first on the `K235`-only car
+  (later reported working); coding resets personal customisations; an AHM "no communication" error can
+  persist after retrofit, which BMW reportedly treats as nuisance-only; and a wrong AHM **country
+  variant** caused a brake-light fault until recoded.
+
+**Caveat on all of it:** these are F30/F31 owners. **No F32 or F22 report found**, same as the camera
+work. And nothing above is BMW documentation except the detection quote.
+
 **Goal B — "I need working lights on the rack."** Then you need something driving the lamps, and the
 AHM is the proper answer: real lamp outputs, bulb monitoring, rear-fog switching and trailer detect.
 An aftermarket bypass relay does it crudely and gives you none of the detection or monitoring. If the
@@ -214,22 +276,48 @@ What that combination settles:
   proportionate answer: the Stealth Hitch is concealed when the rack is off, so the problem only
   exists while the rack is fitted.
 
-**Sequencing recommendation.** Goals 2 and 3 both need the AHM *and* a wired socket, and both need the
-VO recode. Goal 1 is solved properly by the same work. So **do it once, as one job, later** — not a
-PDC fix now and a lighting job later. The prerequisite is the same either way, and it is a read:
-**settle the `6CP` question from the car** ([camera §2.1.2](rear-view-camera.md)) before any VO
-recode. Until then, press the button.
+**Sequencing recommendation.** Goals 2 and 3 both need the AHM *and* a wired socket, and both need an
+FA-level change. Goal 1 is solved by the same work *if* detection succeeds. So **do it once, as one
+job, later** — not a PDC fix now and a lighting job later.
+
+**What it takes, in order** (§4.2, §4.3 for the evidence):
+
+1. **AHM** of the correct part number and **country variant** — a wrong variant has caused brake-light
+   faults until recoded.
+2. **A wired trailer socket** with its **switch**, plus the harness from AHM to socket. Without a
+   socket there is no plug, no load measurement, and no detection. This is the part an aftermarket
+   hidden hitch does not come with.
+3. **Lighting load the AHM can see on ≥2 circuits.** If the rack is all-LED this is where it fails
+   (§4.2). Settle this *before* buying anything — it decides whether goal 1 is achievable.
+4. **Coding: `HO:K235`, not `VO:3AC`** (§4.3, and §1's firmware gate agrees), plus **REM** for the PDC
+   suppression itself and the HU bits in §2 for the menus.
+5. Verify: trailer detected, rear PDC suppressed **with the rack plugged in**, trailer lamps working,
+   and lamp-failure warnings still functioning (resistors can silently kill that).
+
+**Two caveats that could stop this before step 1.** A post states a **Westfalia retrofit kit will not
+shut off the PDC** at all — if that generalises to aftermarket hitches, a Stealth Hitch may never get
+goal 1 regardless of what you spend. And **no F32 case is documented** (§4.3). Before committing money,
+the honest order is: check the rack's lighting draw, then confirm a socket+switch can be wired to a
+Stealth Hitch, then settle the `6CP` question from the car
+([camera §2.1.2](rear-view-camera.md)) before any FA change. Until then, press the button.
 
 ---
 
 ## Open questions
 
-1. **What value enables `ANHAENGER_MANUELL`, and what gates it?** (§2) A 2-bit field with only
+1. **Will an all-LED bike rack present enough load on two circuits to be detected?** (§4.2) The
+   highest-stakes unknown here: if not, the OEM path never delivers PDC suppression, and the resistor
+   workaround trades away lamp-failure monitoring. Answer it with a multimeter before spending.
+2. **Does a Stealth Hitch admit a socket with a working switch?** (§6 step 2) Detection uses the
+   socket switch as well as the load; an aftermarket concealed receiver may not take an OEM socket.
+3. **Does the "Westfalia kits never suppress PDC" report generalise to aftermarket hitches?** (§4.3)
+   If yes, goal 1 may be unreachable on this car at any price.
+4. **What value enables `ANHAENGER_MANUELL`, and what gates it?** (§2) A 2-bit field with only
    `0` decoded. The single most useful unknown on this page — if it gates on something already in the
    VO, it could solve Goal A without touching the VO at all. Re-derive from the CAFD / trace the
    consumer ([investigation-playbook](../docs/investigation-playbook.md)).
-2. **Does an F22/F32 NBT EVO expose a user-facing "trailer mode"?** All reports are G-series (§4).
-3. **Does `MACRO_TRAILER_COUPLING` alone change PDC behaviour**, or is the AHM's detect signal
+5. **Does an F22/F32 NBT EVO expose a user-facing "trailer mode"?** All reports are G-series (§4).
+6. **Does `MACRO_TRAILER_COUPLING` alone change PDC behaviour**, or is the AHM's detect signal
    mandatory? §4's sources imply the latter but don't settle it.
-4. **Is there a tow-prep connector in an F22/F32 loom without the factory option?** (§5)
-5. **Are the F30 part numbers in §5 correct for F22/F32?** Not verified.
+7. **Is there a tow-prep connector in an F22/F32 loom without the factory option?** (§5)
+8. **Are the F30 part numbers in §5 correct for F22/F32?** Not verified.
