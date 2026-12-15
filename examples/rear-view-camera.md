@@ -100,15 +100,32 @@ a red herring: it's there because one CAFD serves both F- and G-series applicati
 
 | | **TRSVC** | **ICAM** | **ICAM2** |
 |---|---|---|---|
-| Era | ≈2012–2017 | ≈2017 onward (F15/F25/F48 first) | G-series |
+| Era | ≈2012–2017 | **by 08/2016 at the latest** (F15 first), mainstream ≈2017+ | G-series |
 | Topology | separate control module in the footwell, camera → module → HU | no module; smart camera direct to HU + K-CAN | own coded ECU (has its own CAFD in E-Sys) |
 | Video to HU | FBAS (pins 21/23/24) | FBAS (pins 26/27/28) | digital / `CAM_ECU=25` |
 | On an F22/F32 | native, if 3AG/5DL ordered | **the realistic upgrade** | not wired for it |
 
-Sources: generation framing and the "intelligence built into the camera lens itself" characterisation
-from [Prolazo](https://www.prolazo.com/chassis/f10) (*vendor page*); ICAM2-as-its-own-ECU from
+Sources: the "intelligence built into the camera lens itself" characterisation from
+[Prolazo](https://www.prolazo.com/chassis/f10) (*vendor page*); ICAM2-as-its-own-ECU (it has its own
+CAFD, so it is a coded control unit, not a dumb camera) from
 [bimmerfest DE](https://www.bimmerfest.com/threads/f25-lci-2016-reverse-camera-retrofit-coding-issues.1437945/?tl=de)
 (*field report*).
+
+**The ICAM date is contested, and the earlier date is better sourced.** Prolazo dates ICAM to
+"approx. 2018–2019" and ties it to "the NBT EVO / LCI transition". But the
+[Fxx retrofit schematic](https://www.bmwcustomretrofit.com/Manuals/FXX%20NBT%20Retrofit%20Adapter%20Brief%20Overview%20and%20Schematic%20Diagrams%20edition%202.pdf)
+is **Rev 2, dated 08/2016** and already advertises *"ICAM rear view camera support (F15 ICAM camera
+on prefacelifted Fxx cars)"* as a shipping feature — so an ICAM camera existed, and was already being
+retrofitted to pre-LCI F-cars, by mid-2016. A dated document beats an undated vendor year-range.
+
+Two consequences for an F22/F32:
+
+- The ICAM camera is **not** a newer part you'd be back-porting from a later car. It is contemporary
+  with your chassis, and that retrofit adapter's whole selling point was making an F15-era ICAM work
+  on a *pre-facelift* F-car. That is good news for feasibility and bad news for the "newer = better
+  picture" premise — it's one generation over, not three.
+- Prolazo also says TRSVC and ICAM *"use different wiring, modules, and camera hardware and are not
+  interchangeable"*. Treat this as a **swap, not a substitution**: camera, loom and coding together.
 
 **Why BMW switched, and why it matters to you:** the change was driven by **bus topology, not video
 quality**. A field report on a 2017 F34 puts it plainly: the old TRSVC hung off K-CAN1, which stopped
@@ -213,8 +230,11 @@ G30 cameras are not a claim about what reaches your screen.
 **What it can buy you:**
 
 - **Optics and sensor.** Low-light performance, dynamic range (bright sky over a dark garage ramp),
-  smear, and lens field of view are all camera-side and survive the analog path. This is the real
-  gain and it is genuinely worth having on a 2014-era camera.
+  smear, and lens field of view are all camera-side and survive the analog path. This is the only
+  real picture-quality gain available. But temper it: per §2 the ICAM camera is roughly *one*
+  generation newer than your chassis, not three, and **no source — firmware, BMW, or field —
+  quantifies the difference**. Nobody has posted a side-by-side. Budget for "possibly somewhat
+  better", not "transformed".
 - **`ICAM_PBA` / panorama view**, *if* §3.2 pans out on your car.
 - **Bus sanity.** On a late-build F-car whose FEM no longer has K-CAN1, an ICAM camera is the
   *supported* part and a TRSVC module is the one fighting the topology.
@@ -226,9 +246,11 @@ are rendered by the head unit from steering angle, not by the camera (`EarlyVide
 not the graphics drawn over it.
 
 **The honest recommendation:** if the goal is a *better-looking* reverse image on an F22/F32, the
-ceiling is set by the HU, and the money is better spent on the camera's optics than on chasing a
-G-series part number. If the goal is *getting a factory camera working at all*, §3.1 plus the right
-loom for your K-CAN topology is the whole job.
+ceiling is set by the HU and there is no camera part number that lifts it — the upgrade is worth
+doing only for optics, and the gain is unquantified (above). If the goal is *getting a factory camera
+working at all*, §3.1 plus the right loom for your K-CAN topology is the whole job. The best
+value-for-effort on this page is neither: it's §3.2's `ICAM_PBA`, which costs one coding write and a
+revert.
 
 ---
 
