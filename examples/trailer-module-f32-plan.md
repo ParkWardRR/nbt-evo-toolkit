@@ -125,15 +125,38 @@ to buy a **separate lighting board** anyway. Both detection *and* legality then 
 - [ ] Verify part numbers **against your VIN in the EPC** — the numbers in
       [§5](trailer-module.md) are F30-sourced and **not confirmed for F32**.
 
-> **Checked on request (2026-12-15): `6853417`.** This is BMW **`71606853417`**, a member of the
-> **"AHM 4"** module family. Reseller listings present it as a **cross-reference** number,
-> interchangeable with `71606855562` / `6855562`, `71606856747` / `6856747`, `61359216475` / `9216475`
-> and others. Where dealer catalogues are specific they assign **`71606855562` to F20/F30** and
-> **`71606856747` to F01/F01 LCI**; **no source ties `71606853417` to an F32**, and **no result
-> mentions F32 at all.** Sellers' "fits F-series incl. F10/F20/F30" is a blanket claim, not a
-> catalogue entry. Combined with the **country-variant** trap and the **add-on-module-vs-AHM**
-> confusion ([§5](trailer-module.md)), an interchange list is not good enough here: **resolve the
-> number from your VIN in the EPC.**
+> ### Checked in the EPC (RealOEM, catalog 03/2025, 2026-12-15): `6853417` is **discontinued**
+>
+> Serial `F713031` resolves to **4' F32 Coupe · 428i · USA · 11/2015 · N20** — matching the VIN
+> decode exactly, so the catalog is looking at the right car.
+>
+> **`71606853417` ("Trailer towing modul", AHM 4) was valid 07/01/2011 → 09/27/2011 (ENDED).** Your
+> car was built **11/2015** — the part's supply window closed **four years before the car existed**.
+>
+> The supersession chain, all marked *bilaterally exchangeable*:
+>
+> | Part | Window | Status |
+> |---|---|---|
+> | `61359192672` → `61359198708` → `61359216475` → `61359229899` → `71606850496` | 2008–2013 | superseded |
+> | `71606853417` | 07/2011 – 09/2011 | **the one asked about — ENDED** |
+> | `71606855562` | 11/2011 – 07/05/2016 | ENDED |
+> | **`71606856747`** | **07/2012 – (no end date)** | **the only current part** |
+>
+> So the whole AHM 4 family collapses to **`71606856747`**. "Bilaterally exchangeable" means the older
+> numbers are functionally interchangeable with it, but only `856747` is still supplied — which is why
+> used `853417` units are on eBay in the first place.
+>
+> **Still unconfirmed, and it's the question that matters:** RealOEM's only model association for
+> `71606856747` is **F01 730d (EUR)**. **I did not confirm that the F32 USA catalog lists a trailer
+> module at all** — and given this car's VO carries no towbar code and BMW may never have offered one
+> on a US F32, *there may be no entry*. Check the F32 → 428i → USA → 11/2015 parts tree for a trailer
+> group before buying anything. If the group is absent, the OEM path for this car is a parts-bin
+> exercise, not a catalogue retrofit.
+>
+> *Courtesy note:* RealOEM is currently running an appeal saying AI scrapers have been hammering their
+> servers and are costing them real money. This lookup was deliberately kept to a few targeted
+> queries. Do the remaining catalogue browsing by hand, and consider supporting them — the site is the
+> only free source for this data.
 
 ### 2c · Coding
 
