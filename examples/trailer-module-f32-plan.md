@@ -146,17 +146,73 @@ to buy a **separate lighting board** anyway. Both detection *and* legality then 
 > numbers are functionally interchangeable with it, but only `856747` is still supplied — which is why
 > used `853417` units are on eBay in the first place.
 >
-> **Still unconfirmed, and it's the question that matters:** RealOEM's only model association for
-> `71606856747` is **F01 730d (EUR)**. **I did not confirm that the F32 USA catalog lists a trailer
-> module at all** — and given this car's VO carries no towbar code and BMW may never have offered one
-> on a US F32, *there may be no entry*. Check the F32 → 428i → USA → 11/2015 parts tree for a trailer
-> group before buying anything. If the group is absent, the OEM path for this car is a parts-bin
-> exercise, not a catalogue retrofit.
->
 > *Courtesy note:* RealOEM is currently running an appeal saying AI scrapers have been hammering their
-> servers and are costing them real money. This lookup was deliberately kept to a few targeted
-> queries. Do the remaining catalogue browsing by hand, and consider supporting them — the site is the
-> only free source for this data.
+> servers and are costing them real money. That lookup was kept to a few targeted queries, and the
+> catalogue work below was done against a different source. Consider supporting them.
+
+### 2b.1 ✅ The F32 towing group exists — and `6853417` is not in it
+
+**The open question is answered: the European F32 catalogue carries a full towing group for the
+428i.** So Phase 2 is a **documented European retrofit applied to a US car**, not parts-bin
+improvisation. Two groups exist, no others linked:
+
+- **"Towing hitch, detachable"** ← the one that matches a *removable-ball* (`235`) hitch
+- **"Trailer coupling, electric swiveling"** ← the `3AC` equivalent
+
+Source: [bmwfans F32 Europe 428i-N26](http://bmwfans.info/parts-catalog/F32/Europe/428i-N26/browse/equipment_parts/towing_hitch_detachable)
+— *third-party catalogue mirror*. **Note:** this is the **Europe N26** line; your car is **USA N20**.
+Chassis parts should carry across, but confirm before ordering. (Several listed weights are obviously
+corrupt — "102 kg" for a socket — so treat that column as junk.)
+
+**Control unit for trailer hitch (position 12)** — ten numbers, by date:
+
+| Part | Window as listed | Relevant to an 11/2015 car? |
+|---|---|---|
+| `71606867931` | Mar'14 — Jul'14 | no |
+| `71606870517` | Mar'14 — Jul'15 | no |
+| `71606872319` | Mar'14 — Nov'15 | **boundary — possible** |
+| `71606874848` | Mar'14 — Mar'16 | **covers 11/2015** |
+| `71606879426` | Mar'14 — Nov'16 | covers |
+| `71606884357` | Mar'14 — Nov'17 | covers |
+| `71606884356` | .. — Nov'17 | covers |
+| `71606889590` | .. — Jul'19 | covers |
+| `71606889589` | Mar'14 — (open) | **no end date — candidate current part** |
+| `63119463373` | (none shown) | **no date — candidate current part** |
+
+> **`71606853417` / `855562` / `856747` appear nowhere in the F32 group.** That family (AHM 4) belongs
+> to the F01/F10 generation — RealOEM's only model association for `856747` was **F01 730d**. The part
+> asked about isn't merely discontinued, it is **the wrong family for this car**. Two independent
+> sources now agree.
+
+`71606884357` also matches the control unit named in an F30 retrofit thread
+([§5](trailer-module.md)), which is a useful cross-check that this series is the F3x/F2x-era AHM.
+
+**Best read for an 11/2015 build:** factory fitment would have been `71606872319` or `71606874848`;
+the current orderable replacement is whichever of **`71606889589`** or **`63119463373`** is live
+(both lack an end date). **Confirm the supersession on one of those two numbers before ordering** —
+that is one lookup, worth doing by hand.
+
+### 2b.2 Socket and hardware — from the same group
+
+The detachable group supplies the socket side Phase 2 needs:
+
+| Part | What |
+|---|---|
+| `61131378999` | **Plug-in socket** |
+| `71606876237` | Socket holder |
+| `61136942997` | **Adapter, 13→7 pin** |
+| `71606855719` | Hitch assembly w/ detachable ball — *only in conjunction with* `71606878215` |
+| `71606878215` | Intermediate plate assy (qty 2) |
+| `71606858970` | Removable ball |
+| `71606795381` | Hex nut M12×1.5 (×4) |
+| `71601246076` / `71601094998` / `71601134422` | Ball cap / blind plug / key cap |
+
+> ⚠️ **No wiring harness in either group.** Neither page lists a *Kabelsatz* / "retrofit kit,
+> electrical" / *Nachrüstsatz*. The nearest entries are "Repair kit for power socket"
+> (`71606781860`, `71606875018`) in the swiveling group. **The harness AHM→socket→car is a separate
+> group this catalogue didn't link** — find it before ordering, or you'll have a module and a socket
+> with nothing joining them. Candidates seen elsewhere and *unconfirmed for F32*: `71602289552`,
+> `71606796696`, `71602289549`.
 
 ### 2c · Coding
 
@@ -221,6 +277,13 @@ do differently when it arrives is 2a — pick the board so the AHM can see it.
 2. **That a Westfalia-style aftermarket hitch can ever suppress PDC.** One report says a Westfalia kit
    **will not**, full stop ([§4.3](trailer-module.md)). If that generalises, goal 1 via the OEM path is
    unreachable on this car and Phase 2 only buys you lighting.
-3. **That F30 part numbers and procedures carry to an F32.** No F32 or F22 case is documented anywhere
+3. **That the Europe N26 parts list carries to a USA N20 car.** The F32 towing group was read from
+   the **Europe 428i-N26** line (§2b.1). Chassis parts should transfer, but the US car was never
+   offered the option and **no US factory tow rating was found** — Europe/Australia rate the F32 at
+   roughly 745-750 kg unbraked / 1600-1800 kg braked, the US at nothing. That gap is a legal and
+   insurance question for goal 3, not just a parts question.
+4. **That the missing wiring harness exists as an orderable kit for this car.** Neither catalogue
+   group lists one (§2b.2). Unresolved.
+5. **That F30 procedures carry to an F32.** No F32 or F22 retrofit case is documented anywhere
    I searched.
-4. **That the retrofit HU's CAFD matches this repo's coordinates.** Phase 0 step 1 checks it.
+6. **That the retrofit HU's CAFD matches this repo's coordinates.** Phase 0 step 1 checks it.
