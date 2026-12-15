@@ -196,6 +196,32 @@ DME.
 
 Verification costs nothing and needs no cable: downshift with the clutch in and watch the tacho.
 
+#### The newer-car feature, and why it doesn't come back
+
+There *is* a genuine newer feature here, and it is easy to misread. The current manuals — G80 M3 /
+G82 M4, G87 M2 — call the blip the **Gear Shift Assistant (GSA)** and let you switch it off **in
+iDrive, without also disabling traction and stability control**. Earlier manuals, yours included,
+tie the two together. So the new thing is not the rev matching; it's the **decoupling from DSC**.
+*Evidence: third-party doc / field report; the exact menu path is unconfirmed in the sources.*
+
+Retrofitting that needs three layers to agree, and two of them say no:
+
+| Layer | Needs | F32 reality |
+|---|---|---|
+| **HU** | a parameter to render the checkbox and publish the setting | none exists — and the bundled map covers **two** CAFD versions, `006.048.013` and `006.064.014`, with *identical layout*, so no such bit appeared across the NBT EVO line we can see |
+| **DME** | to accept an independent rev-match setting instead of deriving it from DSC state | the N20 DME derives it. Different generation |
+| **Bus/arch** | G-series signal | — |
+
+This is the same wall as `CAM_ECU=25` in [rear-view-camera.md](rear-view-camera.md) §1: a value the
+head unit understands is worth nothing when the ECU that must consume it is a generation away.
+Closing the gap would mean a G8x DME and its drivetrain electronics — an engine swap, not a retrofit.
+
+**Bounded unknown:** I checked the two CAFD versions this repo maps. I cannot rule out that some
+other NBT EVO CAFD version added a GSA parameter, because no PSdZData is present on this machine
+(`NBTEVO_PSDZDATA` unset). The check is `definitions/build_definitions.py` against your own CAFD.
+Expected value is low — the function is not HU-side on this generation — but it is unchecked, not
+disproven.
+
 ## 4. The constraint that applies to every single one of these
 
 All of the above need the option code added to the car's **FA/VO**, because that's what the gate
