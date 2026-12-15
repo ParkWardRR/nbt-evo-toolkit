@@ -139,46 +139,83 @@ where a TRSVC module expects **K-CAN1**
 thread reports taillight faults from tapping FEM A173\*8B pins 51/52). **Verify your own FEM's K-CAN
 assignment from the wiring diagram, not from this page.**
 
-### 2.1 ⛔ The standard retrofit advice would break CarPlay on both of these cars
+### 2.1 The F32's decoded VO, and what it settles
 
-Read this before anything else on the page. Every camera-retrofit guide in §2's sources says the same
-first step: **add `3AG` to the VO/FA and recode the HU and REM.** On these two cars that step has a
-side effect the guides cannot know about.
+The F32 (`…713031`, built **2015-11-03**, 428i / N20 / RWD coupe) decodes to this, via
+[mdecoder](https://www.mdecoder.com/) — *third-party decoder, reflecting BMW's VO record, not a read
+from the car*:
 
-Neither car's FA lists **`6CP`** (Smartphone Integration); both list **`6AE`** (TeleServices). CarPlay
-is currently working on both, which means it is running on a coding bit (`CARPLAY_SWT`) that the FA
-does **not** justify — see [carplay.md](carplay.md). An FA/VO recode re-derives every FA-gated bit
-from the order data, so it will clear `CARPLAY_SWT` and **take CarPlay down on the car you recode**.
+| Code | | Bearing on this page |
+|---|---|---|
+| **`S3AG`** | **Reversing Camera** | **the car was ordered WITH a camera** |
+| **`S508`** | Park Distance Control (PDC) | satisfies the `MACRO_PDC` gate |
+| `S609` | Navigation Professional | satisfies the second `CAM_ECU` gate |
+| `S610` | Head-Up Display | matches what's fitted |
+| `S6WA` | Instrument Panel With Extended Scope | matches |
+| **`S6CP`** | **Smartphone Integration** | see the warning below |
+| `S6AE` / `S6AK` / `S6AP` | TeleServices / ConnectedDrive / Remote | — |
+| `S322` | Comfort Access | — |
+| **absent: `5DL`** | surround / top view | §3.3 is FA-suppressed on this car |
+| **absent: `5DP`** | ParkMaster / PMA | every `5DP`-gated option in §3 is inert here |
+| **absent: `507`** | PDC rear only | `508` covers it |
 
-The same mechanism is already documented here from the other direction: §3.1 notes that a VO recode
-**re-defaults `CAMERA_SYSTEM` back to TRSVC**. That's not a camera quirk — it's what an FA recode
-does to every FA-gated bit, CarPlay included.
+**This reframes the F32 entirely.** It is not a camera *retrofit* — the car was built with `3AG`. For
+that car the question in the page title is literally the right one: **upgrading** an existing camera,
+with the FA gates for `MACRO_RV_C`, `MACRO_PDC` and `CAM_ECU` already satisfied.
 
-**So: do the camera work with FDL coding only.** Set `MACRO_RV_C`, `CAM_ECU` and `CAMERA_SYSTEM`
-directly (§3.1) rather than adding `3AG` and letting a VO recode derive them. It is more manual and it
-is the only route that doesn't cost you a working feature. If you ever do recode the VO, plan on
-re-applying `CARPLAY_SWT` **and** `CAMERA_SYSTEM` afterwards, and verify both before you call it done.
+### 2.1.1 ⚠️ Conflicting evidence on `6CP` — resolve before any VO recode
 
-### 2.2 What each of your two cars actually brings to this
+Every camera-retrofit guide in §2's sources opens with: **add `3AG` to the VO/FA and recode.** Whether
+that is safe here turns on `6CP`, and the two available sources disagree:
 
-| | **F32 428i** (2016, N20, 6MT) | **F22 M240i** (2017, B58M, ZF8) |
+- **The decoder says `S6CP` is present** on the F32 — so a VO recode would *keep* CarPlay.
+- **A prior read recorded `6CP` as absent** from both cars' FAs, with CarPlay nonetheless working —
+  which would mean `CARPLAY_SWT` is set without FA justification, and a recode would clear it.
+
+Neither is obviously wrong, and they are not necessarily contradictory: BMW's server-side VO record
+and the FA actually stored in the car **can diverge**, especially on a car that has had a head-unit
+retrofit. There is circumstantial support for exactly that here — in the decoder's Multimedia block
+`S6CP` and `S6NW` appear *after* `S6WA`, out of the sort order the rest of the list follows, and
+`SSPBR` ("Retrofit Sport Brake") sits in Other Equipment. That pattern is what appended, post-factory
+VO entries look like. If `6CP` was added to the VO record during the NBT EVO retrofit, the decoder and
+a car read can legitimately disagree.
+
+**Until that is settled from the car, keep the conservative rule: do the camera work with FDL coding
+only.** Set `MACRO_RV_C`, `CAM_ECU` and `CAMERA_SYSTEM` directly (§3.1) rather than adding `3AG` and
+letting a VO recode derive them. On the F32 the FA gates are already satisfied (§2.1), so **there is no
+reason to touch the VO at all** — which makes the disagreement moot for the work on this page. Settle
+it anyway before any *future* VO recode, and if you do recode, plan on re-applying `CARPLAY_SWT` **and**
+`CAMERA_SYSTEM` afterwards and verifying both.
+
+The underlying mechanism is not in doubt, only `6CP`'s status: §3.1 notes that a VO recode re-defaults
+`CAMERA_SYSTEM` back to TRSVC. That is what an FA recode does to *every* FA-gated bit.
+
+### 2.2 What each of your two cars brings to this
+
+| | **F32 428i** (2015-11, N20, 6MT) | **F22 M240i** (2017, B58M, ZF8) |
 |---|---|---|
 | NBT EVO | **retrofit** | stock |
-| Relevant extras | **S610 HUD** fitted | — |
-| Camera-side unknown | was the trunk→HU video pair ever run? | FEM K-CAN topology (below) |
+| Factory camera | **`3AG` — yes** | **not yet decoded** |
+| PDC | `508` | not yet decoded |
+| Surround view | `5DL` absent | not yet decoded |
+| The decisive unknown | did the EVO retrofit carry the camera video pair across? | FEM K-CAN topology (below) |
 
-- **The F32's head unit is a retrofit.** That is the bigger practical unknown of the two. A retrofit HU
-  in a car that was never ordered with `3AG` means the FBAS pair from the tailgate to the HU connector
-  was very likely never run, and a retrofit loom may not populate pins 26/27/28 at all. Before costing
-  a camera for this car, **check continuity on those pins** — §5 step 5. A retrofit also means its
-  BTLD/CAFD may not match the F22's, so §3's coordinates need confirming per car, not once.
-- **The F22 is the one the K-CAN3 reports are about** (below), but it's also the stock-HU car, so its
-  factory wiring is at least predictable.
+- **F32 — the real question is the quadlock, not the loom.** The car has factory `3AG`, so the
+  tailgate→HU video pair *exists*; what's unknown is whether the NBT EVO retrofit brought it to the
+  right pins. This is a known, solved problem: one owner moving CIC→NBT EVO reported he had to **repin
+  the OEM backup camera on the quadlock**, and that after swapping the pins to the NBT positions the
+  camera worked ([f30.bimmerpost](https://f30.bimmerpost.com/forums/showthread/2211641/cic-to-nbt-evo-retrofit)
+  — *field report*). So §5 step 5 on this car is a **pin-position check**, not a continuity hunt —
+  cheaper and more likely to resolve than I first wrote.
+- **F22 — still undecoded.** mdecoder's free tier cut off after one VIN. Its FA is unknown: `3AG`,
+  `508`/`507`, `5DP` all unconfirmed. Don't assume it mirrors the F32; it's a different model year,
+  a different trim and the stock-HU car. It is also the one the K-CAN3 reports (below) are about.
 - **Both run ID6.** This page's coordinates come from CAFD `00001EF6` @ `006.048.013`. Confirm each
   car's live CAFD with `identify_btld.py` before trusting a coordinate — tokens carry across builds,
-  coordinates may not ([versioning.md](../docs/versioning.md)).
-- **The F32's S610 HUD is not in scope here**, but note it shares the parking/camera display path's
-  coding neighbourhood. Don't batch HUD and camera changes in one write.
+  coordinates may not ([versioning.md](../docs/versioning.md)). The F32's retrofit HU makes a
+  divergence here more likely, not less.
+- **The F32's S610 HUD is not in scope here**, but it shares the parking/camera display path's coding
+  neighbourhood. Don't batch HUD and camera changes in one write.
 
 **Parts, for orientation only.** The F22/F32-era 3AG camera is **66539240351** (supersedes
 66539216283 / 66539191224), listed by retailers for F22, F30, F32, F10, F01 and also used in top-view
@@ -245,6 +282,11 @@ iCam2), so it's the one that plausibly rides on an F-series analog ICAM camera. 
 | `3001/16/00010000b` | `MACRO_K_C` — camera system active |
 | `3001/15/11111111b` | top-view display panel width (400 / 440 / 520 px) |
 | `3001/18/00001000b` / `00100000b` | side-view / top-view video watchdogs |
+
+**On the F32 this section is dead on arrival**: its VO has no `5DL` *and* no `5DP` (§2.1), so these
+bits are FA-suppressed, and enabling them would need the VO recode §2.1.1 says to avoid. Treat 5DL as
+out of scope for that car unless you decide to take the VO question on deliberately. The F22's VO is
+not yet decoded.
 
 Hardware, not coding, is the wall here: cars without factory 5DL lack the **mirror housings and
 bumper mounts** for the side and front cameras and the factory wire routes
@@ -345,8 +387,9 @@ Rear-view camera coding is the textbook case for
 [coding/05 — apply, observe, revert](../capabilities/coding/05-apply-observe-revert.md), because
 whether a bit does anything depends on hardware the map cannot see:
 
-- **FDL coding only — do not add `3AG` to the VO and recode.** This is the one hard rule on the page,
-  and the reason is §2.1: an FA recode clears `CARPLAY_SWT` and takes CarPlay down on both cars.
+- **FDL coding only — do not add `3AG` to the VO and recode.** On the F32 there is no need: `3AG` is
+  already in the VO and the gates are satisfied (§2.1). On both cars there is also an unresolved
+  `6CP`/CarPlay risk in doing so (§2.1.1). FDL avoids the question entirely.
 - Stage the revert (`f32-baseline.ncd`) **before** the first write.
 - Change **one** thing. `CAMERA_SYSTEM` and `CAM_ECU` interact; moving both at once tells you nothing.
 - Decide in advance what failure looks like: black screen, picture that cuts out once a second,
@@ -373,10 +416,12 @@ Honest gaps, for whoever picks this up next:
    firmware or field, explains it. Visible in the map, unexplained.
 4. **F22 K-CAN3 vs K-CAN1** — asserted repeatedly in forums, never with a diagram. Settle it from
    ISTA for a specific VIN.
-5. **Does the F32's retrofit HU have pins 26/27/28 populated at all?** (§2.2) Unknown until someone
-   puts a meter on it. This single continuity check decides whether that car is a coding job or a
-   wiring job, and it costs nothing.
-6. **Is `CARPLAY_SWT` genuinely FA-suppressed on these cars, or merely FA-defaulted?** §2.1 assumes a
-   recode clears it, inferred from the same mechanism that re-defaults `CAMERA_SYSTEM`. The
-   conservative handling (don't recode the VO) is correct either way, but the mechanism has not been
-   confirmed on these units.
+5. **Is the F32's factory camera pair landed on the right quadlock pins after the EVO retrofit?**
+   (§2.2) A pin-position check answers it and costs nothing. Most likely single point of failure on
+   that car.
+6. **Does the F22's VO contain `3AG` / `508` / `5DP`?** Undecoded — mdecoder's free tier allows one
+   VIN per day (§2.2). Either retry the decoder, or read the FA from the car.
+7. **Is `6CP` in the F32's stored FA or only in BMW's VO record?** (§2.1.1) The decoder says present;
+   a prior car read said absent. Both can be true if the retrofit updated one and not the other. Does
+   not block anything on this page — the F32 needs no VO change — but it must be settled before any
+   future VO recode.
