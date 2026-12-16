@@ -351,4 +351,5 @@ do differently when it arrives is 2a — pick the board so the AHM can see it.
    official contents breakdown.
 5. **That F30 procedures carry to an F32.** No F32 or F22 retrofit case is documented anywhere
    I searched.
-6. **That the retrofit HU's CAFD matches this repo's coordinates.** Phase 0 step 1 checks it.
+6. **That this car's CAFD matches this repo's coordinates.** The HU is factory, so the risk is
+   accumulated dealer software updates rather than a retrofit. Phase 0 step 1 checks it.
