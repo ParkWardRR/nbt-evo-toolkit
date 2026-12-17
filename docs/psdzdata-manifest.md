@@ -65,6 +65,13 @@ production-signed.
 | `00002727` | SWFL | 007.051.002 | 1.1 GB | Speech common |
 | `00002FC4` | HWEL | 001.004.001 | — | Hardware element (US / ID5) |
 
+> **HWEL versions seen in the wild.** Two NBT EVO cars both read `00002FC4` @ **`001.003.002`**,
+> i.e. *older* than the reference unit's `001.004.001` — and identical to each other, revision
+> included. If you are matching pool files, don't treat the reference HWEL version as the only one;
+> and if you are planning a software-line jump, be aware the HWEL may differ from the set your
+> target I-Step expects. (Whether HWEL actually gates a software line is **not established here** —
+> it is flagged as something to check, not a known constraint.)
+
 > Your versions may differ — read your own car's SVK with `identify_btld.py` and match. The
 > **class + id** are the stable identity; the version floats with I-Stufe.
 

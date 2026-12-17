@@ -92,6 +92,15 @@ with HsfzClient("169.254.104.13") as c:   # the DIAGADR10 gateway IP from discov
   endpoint. (Note the HU has a *second*, separate IP for its QNX dev/SSH interface, which `22 17
   2A` does **not** report — that's a `qnx_dev` concern, not a coding one.)
 
+  > **It is a platform constant, not a per-vehicle lease.** Two different NBT EVO cars returned
+  > `22 17 2A` **byte-for-byte identical**:
+  > ```
+  > 00 a9fe c763 ffff 0000 000000     ->  169.254.199.99 / 255.255.0.0
+  > ```
+  > So you can expect this address on any NBT EVO rather than discovering it per car. Contrast the
+  > **gateway** address, which *is* per-vehicle — the same two cars sat on different gateway IPs, so
+  > keep using discovery for that (see Step 1) and never hard-code it.
+
 ### Faster HU-only route
 
 For coding/flash work that only touches the HU, connecting straight to the HU's own Ethernet node

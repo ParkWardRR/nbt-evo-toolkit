@@ -16,7 +16,7 @@ Read from an **NBT EVO** (`HU_NBT2`), software line **`007.051.002`**:
 | Thing | Reference value | Where it's used |
 |---|---|---|
 | Bootloader (BTLD) | `00001FFD` @ `007.051.002` | selects the coding + L3 keys ([keys.md](keys.md)) |
-| Coding dataset (CAFD) | `00001EF6` @ `006.048.013` (and `006.064.014`, same layout) | coding coordinates ([coding](../capabilities/coding/)) |
+| Coding dataset (CAFD) | `00001EF6` @ `006.048.013` (layout shared with `006.031.018`, `006.039.205`, `006.064.014`) | coding coordinates ([coding](../capabilities/coding/)) |
 | OMAP core / media SWFL | `0000271A` @ `007.051.002` | holds `NBTCarHU` (FSC engine + blobB); OPT_DEBUG target |
 | HMI SWFLs | `00002719` / `00002720` @ `007.051.002` | scene/widget + the `vehicles/` templates ([vehicle_models](../capabilities/vehicle_models/)) |
 | OS / toolchain | QNX Neutrino 6.5.0 SP1, GCC 4.4.2 | the ABI gate for QNX binaries + plugins |
@@ -44,7 +44,7 @@ architecture facts, not build constants):
 |---|---|---|---|
 | **blobB offset** in `NBTCarHU` | `0x35A300` | **will differ** — it's a file offset into a specific SWFL build | scan `NBTCarHU` for the stock 128-byte modulus (it sits near the coding **DEV-2048** key `~0x35cb00`); confirm by re-verifying a stock FSC under the bytes you find ([fsc/03](../capabilities/fsc/03-apply-and-read.md)) |
 | **coding key offset** (DEV-2048) | `~0x35cb00` | will differ | same approach; it's disjoint from blobB (why the blobB swap doesn't break coding) |
-| **coding coordinates** (dg/byte/bit) | CAFD `006.048.013` / `006.064.014` | identical on those two; **other CAFD versions may remap** | regenerate the map from *your* CAFD (`definitions/build_definitions.py`); the sha256 in the manifest tells you if yours matches ours ([coding/04](../capabilities/coding/04-definitions.md)) |
+| **coding coordinates** (dg/byte/bit) | CAFD `006.048.013` / `006.064.014` | **also verified identical on `006.031.018` and `006.039.205`** (two cars, 1481/1481 coordinates, byte-identical page sizes, four independent value cross-checks — [coding/04](../capabilities/coding/04-definitions.md#how-far-does-one-map-stretch)). So the layout holds across at least `006.031`–`006.064`. **Outside that range, assume it may remap.** | regenerate the map from *your* CAFD (`definitions/build_definitions.py`); the sha256 in the manifest tells you if yours matches ours ([coding/04](../capabilities/coding/04-definitions.md)) |
 | **which key** | BTLD `00001FFD` | a different BTLD ⇒ a different key (and possibly a different key *class*) | recover keyed by **your** BTLD (`nbtevo.keys --btld <id>`, [keys.md](keys.md)); the signing model handles legacy-RSA vs secure-ECDSA BTLDs ([coding/02](../capabilities/coding/02-signing-model.md)) |
 | **flash target + version string** | SWFL `0000271A` @ `007.051.002` | your SWFL id/version | read it from your SVK; the patch tooling takes `--sgbm`/`--version` from what you read ([flash README](../capabilities/flash_and_patching/README.md)) |
 | **HMI node / material names, scene/widget layout, `vehicles/` templates** | this build's carve | per HMI SWFL build | the packager `--selftest` rebuilds your stock bundles byte-for-byte — if it passes, your tree matches the tools; author against *your* template ([vehicle_models](../capabilities/vehicle_models/)) |

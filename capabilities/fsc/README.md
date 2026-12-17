@@ -44,6 +44,7 @@ issue your own entitlement, on your own car.
 | `tools/fsc.py parse` | decode an FSC's body fields | no (local) | ✅ |
 | `tools/fsc.py fingerprint` | stable short id of an anchor (key or blobB) — label known anchors | no (local) | ✅ |
 | `tools/fsc.py whosigned` | **identify whose anchor signed FSCs read off a unit** (before you overwrite blobB); recovers an unknown modulus via e=3 | no (local) | ✅ |
+| `tools/decode_d021.py` | decode `22 D0 21`, the **application activation table** — which features are activated by coding vs SWT, and whether component protection has cancelled any | no (local; decodes a read) | ✅ |
 | `validate/check_fsc.py` | prove the mint/verify + modulus-recovery model end to end | no (local) | ✅ |
 | blobB patch | install your modulus into `NBTCarHU` | **flash** | 🔜 via `flash_and_patching` |
 | storeFSC apply | write an FSC to the unit over the `Swt` service | **writes** | 🔜 documented runbook |

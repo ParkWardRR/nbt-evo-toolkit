@@ -141,6 +141,22 @@ wrong. That function only builds the generic reader for the whole dg3003 page.
 (TeleServices). If the car recomputes its coding from the FA (vehicle order) and the FA has no 6CP,
 the recompute clears the bit again. So there are two durable routes:
 
+> **⚠️ Scope correction, measured on two cars (2026-12-17).** This caveat is about what an **FA
+> recompute** does. Read as a statement about the *steady state* it is wrong, and the stronger
+> framing "6CP is a prerequisite for CarPlay" is wrong:
+>
+> - A car whose FA has **no 6CP** runs **fullscreen wireless CarPlay** in daily use, with
+>   `CARPLAY_SWT` = 1 and `22 D0 21` index `0x0F` reporting *"Aktiviert durch Codierung UND SWT"*
+>   ([fsc/03](../capabilities/fsc/03-apply-and-read.md#22-d0-21--the-activation-table-in-the-head-units-own-words)).
+>   So **6CP in the FA is not required** for CarPlay to be enabled or to work.
+> - Both cars measured have **6AE present** *and* `CARPLAY_SWT` = 1, so 6AE does not suppress the bit
+>   in the steady state either.
+>
+> What is **not** disproven is the recode hazard itself: neither car was FA-recoded as a test, so
+> whether a recompute clears the bit on a 6CP-less FA is still untested. Treat the hazard as real and
+> the prerequisite as myth — i.e. **don't FA-recode after coding CarPlay, but don't think you need
+> 6CP to code it in the first place.**
+
 - **Direct write (what this toolkit does):** write the bits straight into the datagroups and sign.
   Durable across reboots. But a later *VO/FA recode* would undo them — so don't FA-recode the HU
   after, or:

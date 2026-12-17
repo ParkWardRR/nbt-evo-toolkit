@@ -15,6 +15,75 @@ The unit exposes its FSC state over the diagnostic bus. Two complementary reads:
     — that failure is the signal that the trust anchor was swapped.
 - **`Swt` service verbs** — `GetFSC` / `CheckFSC` / `CheckFscAccepted` / `StatusApplication` return
   per-application state through the service.
+- **Application activation table, DID `22 D0 21`** — the plainest of the three, and the one to reach
+  for first. See below.
+
+### `22 D0 21` — the activation table, in the head unit's own words
+
+The `nbtevo` SGBD calls this job `APPLICATION`: *"Abfrage des Status aller freischaltbaren
+Applikationen, z.B. Navigation"*. It is service `0x22` ReadDataByIdentifier, so it is a **plain read
+— no SecurityAccess, no session change, nothing to unlock**. Route it to the HU (`0x63`).
+
+On an NBT EVO it returns **54 bytes = 18 applications × 3 bytes**, each
+`[application id][enabled][coded]`:
+
+```
+00 01 0a   01 01 0a   02 01 0a   03 00 01   04 00 01   05 00 01
+06 01 0a   07 01 0a   08 00 01   09 00 01   0a 00 01   0b 00 01
+0c 01 0a   0d 01 0a   0e 00 01   0f 01 0a   10 00 01   11 00 05
+```
+
+Application ids seen so far (from the SGBD's own table; gaps are unidentified):
+
+| id | application | | id | application |
+|---|---|---|---|---|
+| `0x00` | Sprachverarbeitung | | `0x07` | A4A |
+| `0x01` | Navi Applikation | | `0x0D` | M Laptimer |
+| `0x02` | Navi Karte | | **`0x0F`** | **CarPlay** |
+| `0x06` | SDARS | | `0x11` | Reinitialisation |
+
+The third byte is `TAB_APPLICATION_ACTIVATION_STATUS`:
+
+| value | meaning |
+|---|---|
+| `0x01` | nicht freigeschaltet (not activated) |
+| `0x02` | Aktiviert durch Codierung |
+| `0x04` / `0x05` / `0x06` | **Deaktiviert durch SWT** |
+| `0x08` | Aktiviert durch SWT |
+| `0x0A` | Aktiviert durch Codierung **und** SWT |
+| `0x20` / `0x22` | SWT Freischaltcode eingespielt |
+
+Decoder: [`tools/decode_d021.py`](tools/decode_d021.py).
+
+### Why this is the right test for component protection
+
+Component protection's documented effect is that **all enable codes in the NBT EVO enter a cancelled
+status**. So "Deaktiviert durch SWT" on an application the customer paid for is the real signature of
+CP being live — far better evidence than the `B7F87A` fault location appearing in a `19 02` read.
+
+> ⚠️ **`B7F87A` ("Komponentenschutz aktiv") appearing in a DTC list is NOT evidence that component
+> protection is active.** That fault location exists in every NBT EVO's fault table, so it shows up
+> in any full read. **The status byte is the whole story:**
+> - `0x40` — evaluated this cycle, **no failure**: the ECU tested for CP and did not find it.
+> - `0x50` — never evaluated: says nothing either way.
+> - `0x2F` — confirmed *and* currently failing: this is what an active fault looks like.
+>
+> Use `19 02 2F` (failure bits only) rather than `19 02 FF`, and read the byte. A unit can list
+> `B7F87A` at `0x40` and be entirely CP-clear — measured on two cars.
+
+### ⚠️ One baseline value that looks alarming and is not
+
+**Index `0x11` ("Reinitialisation") reads `0x05` — "Deaktiviert durch SWT" — on a perfectly healthy
+unit.** Two different NBT EVO cars returned the 54-byte table *byte-for-byte identical*, including
+that `0x05`, while both were independently CP-clear (`B7F87A` at status `0x40`, nothing else
+cancelled, no failure bits).
+
+So `0x05` at index `0x11` is this table's **normal resting state**, not a signal. "Reinitialisation"
+is a service function, not a feature anyone was ever entitled to. A naive decoder flags it as a
+cancelled FSC and concludes CP is active; `decode_d021.py` excludes that index and carries the
+measured baseline bytes in a comment so the exclusion can be audited rather than trusted.
+
+**Only treat a cancelled status as meaningful on an application other than `0x11`.**
 
 There is **no raw blobB read-back** over the bus (no ReadMemoryByAddress, no upload service that
 reaches `NBTCarHU`), so you confirm the installed trust *indirectly*: apply an owner-signed FSC and

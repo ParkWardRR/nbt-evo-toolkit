@@ -90,9 +90,51 @@ A regeneration check: the decrypted CAFD XML for `00001EF6` v`006.048.013` is by
 NBT EVOs on that version — its `sha256` is in [docs/psdzdata-manifest.md](../../docs/psdzdata-manifest.md).
 If your decrypt matches, your source and pipeline agree before you build names on top.
 
-The bundled map covers v`006.048.013` and v`006.064.014` (same layout). On any other CAFD version,
+The bundled map covers v`006.048.013` and v`006.064.014` (same layout), and has since been shown to
+fit v`006.031.018` and v`006.039.205` as well — see below. On a CAFD version outside that range,
 regenerate from your own CAFD rather than trusting these coordinates — see
 [docs/versioning.md](../../docs/versioning.md) for what's version-stable vs. what moves.
+
+## How far does one map stretch?
+
+Further than the two versions it was built for. Measured on two different NBT EVO cars (2026-12-17):
+
+| | CAFD | coordinates resolving | datagroups |
+|---|---|---|---|
+| car A | `006.031.018` | **1481 / 1481 (100%)** | 17 |
+| car B | `006.039.205` | **1481 / 1481 (100%)** | 17 |
+| the bundled map | `006.048.013` | — | — |
+
+Both cars carry datagroups `0x3000`–`0x3010` at **byte-identical page sizes**
+(`150 150 150 149 50 150 100 50 80 76 50 30 80 79 5 8 132`).
+
+**Address coverage alone proves very little** — resolving to a byte that exists is cheap, and a
+remapped coordinate still resolves. What makes this credible is that decoded *values* agree with
+facts established through entirely separate channels. Of the 1481 parameters, 1419 matched between
+the two cars and 62 differed; among those 62:
+
+| coordinate | parameter | car A | car B | independent confirmation |
+|---|---|---|---|---|
+| `0x3001/55/0x40` | Head-up display fitted | Active | Inactive | FA option code `610` present on A only — a different service (`22 3F 06`) reading different data |
+| `0x3000/95/0xF0` | production year | 2016 | 2017 | the cars' model years |
+| `0x3000/95/0x0F` | production month | November | March | each car's **factory I-Step month** (`…-15-11-…` and `…-17-03-…`) |
+| `0x3000/133/0x40` | M model | Disabled | Enabled | only car B is an M model |
+
+A misaligned map does not produce four coherent agreements like that; it produces noise.
+
+### What this does not establish
+
+- **Not proof for all 1481.** The cross-checks are strong evidence against remapping *in the regions
+  they touch*. Before writing any specific coordinate, still verify that one from the consuming
+  firmware or by apply-and-revert — [05-apply-observe-revert.md](05-apply-observe-revert.md).
+- **Nothing about non-coding version-sensitive items.** The `blobB` offset, the coding-key offset,
+  HMI node/material names and the plugin ABI are per-**SWFL build**, not per-CAFD. This result says
+  nothing about them.
+- **Deviation-from-default counts across versions are meaningless.** Comparing a car on one CAFD
+  against another CAFD's factory defaults produced ~500 "deviations" out of 1323 defaulted
+  parameters on both cars — almost all of it version/market/variant difference, not coding. Do not
+  read such a number as "changes that would be lost in a reflash". A real change count needs that
+  car's **own** CAFD defaults.
 
 ## Authoring user-facing wording
 

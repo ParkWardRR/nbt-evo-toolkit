@@ -32,8 +32,14 @@ encrypted container (`cafd_<id>.caf.<ver>`) and identified by an SGBM id + versi
 - You **interpret** them with the CAFD layout (which bits are which parameter).
 - [04-definitions.md](04-definitions.md) covers decrypting your CAFD and building a human map.
 
-Two live CAFD versions are known to share the NBT EVO layout: `006.048.013` and `006.064.014`. The
-tools decode by reading the version from the car, not by assuming one.
+**Four** live CAFD versions are now known to share the NBT EVO layout: `006.031.018`, `006.039.205`,
+`006.048.013` and `006.064.014` — i.e. the layout appears stable across at least `006.031`–`006.064`.
+The two outer ones were added by decoding the signed `.ncd` of two different cars against the
+`006.048.013` map: all 1481 coordinates resolved on both, and both carried the same 17 datagroups at
+byte-identical page sizes. See [04-definitions.md](04-definitions.md#how-far-does-one-map-stretch)
+for the method, the cross-checks, and what it does *not* prove.
+
+The tools decode by reading the version from the car, not by assuming one.
 
 ## NCD — the container on the wire
 
