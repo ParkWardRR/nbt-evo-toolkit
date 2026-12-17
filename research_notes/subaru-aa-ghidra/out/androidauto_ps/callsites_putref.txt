@@ -1,0 +1,40 @@
+=== call to putRef @ 00652bb9 in Session::Session (00652780)
+    00652bb9  CALL 0x0054bff0
+    00652bb2  MOV RDI,qword ptr [RBP + -0xa0]
+    00652bac  JZ 0x0065303b
+    00652ba6  MOV dword ptr [RAX],0x1
+    00652ba2  MOV qword ptr [RBP + -0x60],RAX
+    00652b9a  CMP qword ptr [RBX + 0xa0],0x0
+    00652b95  CALL 0x00513250
+    00652b91  MOV qword ptr [RBP + -0x58],RAX
+    00652b8c  MOV EDI,0x4
+
+=== call to putRef @ 00652be8 in Session::Session (00652780)
+    00652be8  CALL 0x0054bff0
+    00652be4  LEA RDI,[RBP + -0x60]
+    00652be2  JZ 0x00652bed
+    00652bdd  CMP qword ptr [RBP + -0x60],0x0
+    00652bd9  ADD.LOCK dword ptr [RAX],0x1
+    00652bd7  JZ 0x00652bed
+    00652bd4  TEST RAX,RAX
+    00652bcd  MOV qword ptr [RBX + 0xa8],RDX
+    00652bc6  MOV qword ptr [RBX + 0xa0],RAX
+    00652bc2  MOV RDX,qword ptr [RBP + -0x58]
+    00652bbe  MOV RAX,qword ptr [RBP + -0x60]
+    00652bb9  CALL 0x0054bff0
+
+=== call to putRef @ 0065509c in CAndroidautoAccessorAauto::StartConnection (00654910)
+    0065509c  CALL 0x0054bff0
+    00655099  MOV RDI,R14
+    00655097  JZ 0x006550a1
+    00655092  CMP qword ptr [RSP],0x0
+    0065508d  CALL 0x00512c30
+    0065508a  MOV RDI,RBX
+    00655087  CALL qword ptr [RAX + 0x8]
+    00655084  MOV RDI,R12
+    00655080  MOV RAX,qword ptr [R12]
+    0065507e  JNZ 0x00655092
+    0065507a  SUB.LOCK dword ptr [RBX],0x1
+    00655076  ADD.LOCK dword ptr [RBX],0x1
+    0065506f  MOV qword ptr [R15 + 0x128],RBX
+

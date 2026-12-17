@@ -1,0 +1,27 @@
+=== call to AoapTransport @ 00512f30 in <EXTERNAL>::adit::aauto::AoapTransport::AoapTransport (00512f30)
+    00512f30  JMP qword ptr [0x0098eed8]
+    00512f2b  JMP 0x00512870
+    00512f26  PUSH 0x6a
+    00512f20  JMP qword ptr [0x0098eed0]
+    00512f1b  JMP 0x00512870
+    00512f16  PUSH 0x69
+    00512f10  JMP qword ptr [0x0098eec8]
+    00512f0b  JMP 0x00512870
+    00512f06  PUSH 0x68
+    00512f00  JMP qword ptr [0x0098eec0]
+
+=== call to AoapTransport @ 00655011 in CAndroidautoAccessorAauto::StartConnection (00654910)
+    00655011  CALL 0x00512f30
+    0065500e  MOV R14,RSP
+    0065500b  MOV R12,RAX
+    00655008  MOV RDI,RAX
+    00655005  MOV RSI,RSP
+    00655001  LEA RDX,[R13 + 0x20]
+    00654ffc  CALL 0x00513250
+    00654ff7  MOV EDI,0xa8
+    00654ff3  ADD.LOCK dword ptr [RAX],0x1
+    00654ff1  JZ 0x00654ff7
+    00654fee  TEST RAX,RAX
+    00654fea  MOV qword ptr [RSP],RAX
+    00654fe5  MOV qword ptr [RSP + 0x8],RDX
+

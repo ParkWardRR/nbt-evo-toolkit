@@ -57,3 +57,6 @@ dist/
 .idea/
 .vscode/
 *.swp
+
+# Ghidra headless project databases (local analysis state; tens of MB)
+ghidra_proj/

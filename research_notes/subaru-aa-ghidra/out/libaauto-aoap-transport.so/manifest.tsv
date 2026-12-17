@@ -1,0 +1,11 @@
+3675201870	<EXTERNAL>::Transport::notifyStatus	seed:notifyStatus | caller-of:notifyStatus
+36752022c0	adit::aauto::AoapTransport::validateTransfer	caller-of:notifyStatus | name:AoapTransport
+3675406100	<EXTERNAL>::Transport::notifyStatus	seed:notifyStatus
+36752016e0	adit::aauto::AoapTransport::validateTransfer	name:AoapTransport
+3675201780	adit::aauto::AoapTransport::~AoapTransport	name:AoapTransport
+36752019f0	adit::aauto::AoapTransport::abortReads	name:AoapTransport
+3675202630	adit::aauto::AoapTransport::read	name:AoapTransport
+3675202a40	adit::aauto::AoapTransport::write	name:AoapTransport
+3675203630	adit::aauto::AoapTransport::AoapTransport	name:AoapTransport
+3675204020	adit::aauto::AoapTransport::~AoapTransport	name:AoapTransport
+3675204530	adit::aauto::AoapTransport::~AoapTransport	name:AoapTransport

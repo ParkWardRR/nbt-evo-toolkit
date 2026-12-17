@@ -1,0 +1,777 @@
+=== call to queueOutgoingUnencrypted @ 36764bac28 in Controller::sendVersionRequest (36764babb0)
+    36764bac28  CALL 0x36764b71f0
+    36764bac25  MOV RDX,RAX
+    36764bac20  MOV ECX,0x6
+    36764bac1c  MOV RDI,qword ptr [RBP + 0x10]
+    36764bac18  MOVZX ESI,byte ptr [RBP + 0x9]
+    36764bac10  RET
+    36764bac0f  POP RBP
+    36764bac0e  POP RBX
+    36764bac0c  XOR EAX,EAX
+    36764bac08  ADD RSP,0x8
+    36764bac03  CALL 0x36764b63c0
+    36764bac01  XOR EAX,EAX
+    36764babfc  MOV EDI,0x3
+
+=== call to queueOutgoingUnencrypted @ 36764bad30 in Controller::startAuthentication (36764bac90)
+    36764bad30  CALL 0x36764b71f0
+    36764bad2c  MOV RDI,qword ptr [RBX + 0x10]
+    36764bad29  ADD RDX,RDI
+    36764bad26  SUB RCX,RDX
+    36764bad22  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764bad1d  MOV RCX,qword ptr [RSP + 0x18]
+    36764bad18  MOV RDX,qword ptr [RSP + 0x10]
+    36764bad11  RET
+    36764bad10  POP RBP
+    36764bad0f  POP RBX
+    36764bad0b  ADD RSP,0x38
+    36764bad09  JNZ 0x36764bad3b
+    36764bad07  MOV EAX,EBP
+
+=== call to queueOutgoing @ 36764bae2e in Controller::sendPingRequest (36764bad90)
+    36764bae2e  CALL 0x36764b6ca0
+    36764bae2a  MOV RDI,qword ptr [RBX + 0x10]
+    36764bae27  ADD RDX,RDI
+    36764bae24  SUB RCX,RDX
+    36764bae20  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764bae1b  MOV RCX,qword ptr [RSP + 0x18]
+    36764bae16  MOV RDX,qword ptr [RSP + 0x10]
+    36764bae14  JZ 0x36764bae37
+    36764bae10  MOV RDI,qword ptr [RSP]
+    36764bae0c  CMP byte ptr [RBX + 0x8],0x0
+    36764bae07  CALL 0x36764b53c0
+    36764badfe  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764baf2f in Controller::handlePingRequest (36764bae80)
+    36764baf2f  CALL 0x36764b6ca0
+    36764baf2b  MOV RDI,qword ptr [RBX + 0x10]
+    36764baf28  ADD RDX,RDI
+    36764baf25  SUB RCX,RDX
+    36764baf21  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764baf1c  MOV RCX,qword ptr [RSP + 0x18]
+    36764baf17  MOV RDX,qword ptr [RSP + 0x10]
+    36764baf15  JZ 0x36764baf38
+    36764baf11  MOV RDI,qword ptr [RSP]
+    36764baf0d  CMP byte ptr [RBX + 0x8],0x0
+    36764baf08  CALL 0x36764b53c0
+    36764baeff  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764bb02e in Controller::sendByeByeRequest (36764baf90)
+    36764bb02e  CALL 0x36764b6ca0
+    36764bb02a  MOV RDI,qword ptr [RBX + 0x10]
+    36764bb027  ADD RDX,RDI
+    36764bb024  SUB RCX,RDX
+    36764bb020  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764bb01b  MOV RCX,qword ptr [RSP + 0x18]
+    36764bb016  MOV RDX,qword ptr [RSP + 0x10]
+    36764bb014  JZ 0x36764bb037
+    36764bb010  MOV RDI,qword ptr [RSP]
+    36764bb00c  CMP byte ptr [RBX + 0x8],0x0
+    36764bb007  CALL 0x36764b53c0
+    36764baffe  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764bb12f in Controller::sendByeByeResponse (36764bb0b0)
+    36764bb12f  CALL 0x36764b6ca0
+    36764bb12b  MOV RDI,qword ptr [RBX + 0x10]
+    36764bb128  ADD RDX,RDI
+    36764bb125  SUB RCX,RDX
+    36764bb121  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764bb11c  MOV RCX,qword ptr [RSP + 0x18]
+    36764bb117  MOV RDX,qword ptr [RSP + 0x10]
+    36764bb115  JZ 0x36764bb138
+    36764bb111  MOV RDI,qword ptr [RSP]
+    36764bb10d  CMP byte ptr [RBX + 0x8],0x0
+    36764bb108  CALL 0x36764b53c0
+    36764bb0ff  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoingUnencrypted @ 36764bb20e in Controller::sendAuthResponse (36764bb180)
+    36764bb20e  CALL 0x36764b71f0
+    36764bb20a  MOV RDI,qword ptr [RBX + 0x10]
+    36764bb207  ADD RDX,RDI
+    36764bb204  SUB RCX,RDX
+    36764bb200  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764bb1fb  MOV RCX,qword ptr [RSP + 0x18]
+    36764bb1f6  MOV RDX,qword ptr [RSP + 0x10]
+    36764bb1f4  JZ 0x36764bb217
+    36764bb1f0  MOV RDI,qword ptr [RSP]
+    36764bb1ec  CMP byte ptr [RBX + 0x8],0x0
+    36764bb1e7  CALL 0x36764b53c0
+    36764bb1de  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764bb49f in Controller::sendServiceDiscoveryResponse (36764bb260)
+    36764bb49f  CALL 0x36764b6ca0
+    36764bb49b  MOV RDI,qword ptr [RBX + 0x10]
+    36764bb498  ADD RDX,RDI
+    36764bb495  SUB RCX,RDX
+    36764bb491  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764bb48c  MOV RCX,qword ptr [RSP + 0x18]
+    36764bb487  MOV RDX,qword ptr [RSP + 0x10]
+    36764bb485  JZ 0x36764bb4a8
+    36764bb481  MOV RDI,qword ptr [RSP]
+    36764bb47d  CMP byte ptr [RBX + 0x8],0x0
+    36764bb478  CALL 0x36764b53c0
+    36764bb46f  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoingUnencrypted @ 36764bbb5f in Controller::routeMessage (36764bb650)
+    36764bbb5f  CALL 0x36764b71f0
+    36764bbb5b  MOV RDI,qword ptr [RBP + 0x10]
+    36764bbb58  ADD RDX,RDI
+    36764bbb55  SUB RCX,RDX
+    36764bbb51  MOVZX ESI,byte ptr [RBP + 0x9]
+    36764bbb4b  JZ 0x36764bb7c2
+    36764bbb47  MOV RDI,qword ptr [RSP]
+    36764bbb43  CMP byte ptr [RBP + 0x8],0x0
+    36764bbb3d  JZ 0x36764bb78c
+    36764bbb3a  CMP RDX,RCX
+    36764bbb35  MOV RCX,qword ptr [RSP + 0x18]
+    36764bbb30  MOV RDX,qword ptr [RSP + 0x10]
+
+=== call to queueOutgoing @ 36764bbcee in Controller::setNavigationFocus (36764bbc50)
+    36764bbcee  CALL 0x36764b6ca0
+    36764bbcea  MOV RDI,qword ptr [RBX + 0x10]
+    36764bbce7  ADD RDX,RDI
+    36764bbce4  SUB RCX,RDX
+    36764bbce0  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764bbcdb  MOV RCX,qword ptr [RSP + 0x18]
+    36764bbcd6  MOV RDX,qword ptr [RSP + 0x10]
+    36764bbcd4  JZ 0x36764bbcf7
+    36764bbcd0  MOV RDI,qword ptr [RSP]
+    36764bbccc  CMP byte ptr [RBX + 0x8],0x0
+    36764bbcc7  CALL 0x36764b53c0
+    36764bbcbe  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764bbe1e in Controller::setAudioFocus (36764bbd70)
+    36764bbe1e  CALL 0x36764b6ca0
+    36764bbe1a  MOV RDI,qword ptr [RBX + 0x10]
+    36764bbe17  ADD RDX,RDI
+    36764bbe14  SUB RCX,RDX
+    36764bbe10  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764bbe0b  MOV RCX,qword ptr [RSP + 0x18]
+    36764bbe06  MOV RDX,qword ptr [RSP + 0x10]
+    36764bbe04  JZ 0x36764bbe27
+    36764bbe00  MOV RDI,qword ptr [RSP]
+    36764bbdfc  CMP byte ptr [RBX + 0x8],0x0
+    36764bbdf7  CALL 0x36764b53c0
+    36764bbdee  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764bd221 in SensorSource::sendSensorBatch (36764bd1b0)
+    36764bd221  CALL 0x36764b6ca0
+    36764bd21d  MOV RDI,qword ptr [RBX + 0x10]
+    36764bd21a  ADD RDX,RDI
+    36764bd217  SUB RCX,RDX
+    36764bd213  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764bd20e  MOV RCX,qword ptr [RSP + 0x18]
+    36764bd209  MOV RDX,qword ptr [RSP + 0x10]
+    36764bd207  JZ 0x36764bd22a
+    36764bd203  MOV RDI,qword ptr [RSP]
+    36764bd1ff  CMP byte ptr [RBX + 0x8],0x0
+    36764bd1fa  CALL 0x36764b53c0
+    36764bd1f1  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764c165e in SensorSource::sendSensorResponse (36764c15c0)
+    36764c165e  CALL 0x36764b6ca0
+    36764c165a  MOV RDI,qword ptr [RBX + 0x10]
+    36764c1657  ADD RDX,RDI
+    36764c1654  SUB RCX,RDX
+    36764c1650  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764c164b  MOV RCX,qword ptr [RSP + 0x18]
+    36764c1646  MOV RDX,qword ptr [RSP + 0x10]
+    36764c1644  JZ 0x36764c1667
+    36764c1640  MOV RDI,qword ptr [RSP]
+    36764c163c  CMP byte ptr [RBX + 0x8],0x0
+    36764c1637  CALL 0x36764b53c0
+    36764c162e  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764c361d in SensorSource::reportSensorError (36764c3560)
+    36764c361d  CALL 0x36764b6ca0
+    36764c3619  MOV RDI,qword ptr [RBX + 0x10]
+    36764c3616  ADD RDX,RDI
+    36764c3613  SUB RCX,RDX
+    36764c360f  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764c360a  MOV RCX,qword ptr [RSP + 0x18]
+    36764c3605  MOV RDX,qword ptr [RSP + 0x10]
+    36764c3603  JZ 0x36764c3626
+    36764c35ff  MOV RDI,qword ptr [RSP]
+    36764c35fb  CMP byte ptr [RBX + 0x8],0x0
+    36764c35f6  CALL 0x36764b53c0
+    36764c35ed  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764c46f3 in PhoneStatusEndpoint::reportAction (36764c45a0)
+    36764c46f3  CALL 0x36764b6ca0
+    36764c46ee  MOV RDI,qword ptr [R12 + 0x10]
+    36764c46eb  ADD RDX,RDI
+    36764c46e8  SUB RCX,RDX
+    36764c46e2  MOVZX ESI,byte ptr [R12 + 0x9]
+    36764c46dd  MOV RCX,qword ptr [RSP + 0x18]
+    36764c46d8  MOV RDX,qword ptr [RSP + 0x10]
+    36764c46ce  JMP 0x36764c45f9
+    36764c46c9  CALL 0x36764b4650
+    36764c46c6  MOV RSI,RBX
+
+=== call to queueOutgoing @ 36764c6c7d in RadioEndpoint::onChannelOpened (36764c6750)
+    36764c6c7d  CALL 0x36764b6ca0
+    36764c6c79  MOV RDI,qword ptr [RAX + 0x10]
+    36764c6c76  ADD RDX,RDI
+    36764c6c73  SUB RCX,RDX
+    36764c6c6f  MOVZX ESI,byte ptr [RAX + 0x9]
+    36764c6c6a  MOV RCX,qword ptr [RSP + 0x38]
+    36764c6c65  MOV RDX,qword ptr [RSP + 0x30]
+    36764c6c60  JMP 0x36764c69e9
+    36764c6c5b  CALL 0x36764ba3d0
+    36764c6c58  MOV RSI,R14
+    36764c6c54  LEA RDI,[RBP + 0x20]
+    36764c6c4f  JMP 0x36764c6989
+    36764c6c4d  MOV EAX,dword ptr [RDX]
+
+=== call to queueOutgoing @ 36764c6dfe in RadioEndpoint::sendRadioSourceResponse (36764c6d50)
+    36764c6dfe  CALL 0x36764b6ca0
+    36764c6dfa  MOV RDI,qword ptr [RBX + 0x10]
+    36764c6df7  ADD RDX,RDI
+    36764c6df4  SUB RCX,RDX
+    36764c6df0  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764c6deb  MOV RCX,qword ptr [RSP + 0x18]
+    36764c6de6  MOV RDX,qword ptr [RSP + 0x10]
+    36764c6de4  JZ 0x36764c6e07
+    36764c6de0  MOV RDI,qword ptr [RSP]
+    36764c6ddc  CMP byte ptr [RBX + 0x8],0x0
+    36764c6dd7  CALL 0x36764b53c0
+    36764c6dce  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764c6f2e in RadioEndpoint::sendTuneToStationResponse (36764c6e80)
+    36764c6f2e  CALL 0x36764b6ca0
+    36764c6f2a  MOV RDI,qword ptr [RBX + 0x10]
+    36764c6f27  ADD RDX,RDI
+    36764c6f24  SUB RCX,RDX
+    36764c6f20  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764c6f1b  MOV RCX,qword ptr [RSP + 0x18]
+    36764c6f16  MOV RDX,qword ptr [RSP + 0x10]
+    36764c6f14  JZ 0x36764c6f37
+    36764c6f10  MOV RDI,qword ptr [RSP]
+    36764c6f0c  CMP byte ptr [RBX + 0x8],0x0
+    36764c6f07  CALL 0x36764b53c0
+    36764c6efe  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764c705e in RadioEndpoint::sendStepChannelResponse (36764c6fb0)
+    36764c705e  CALL 0x36764b6ca0
+    36764c705a  MOV RDI,qword ptr [RBX + 0x10]
+    36764c7057  ADD RDX,RDI
+    36764c7054  SUB RCX,RDX
+    36764c7050  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764c704b  MOV RCX,qword ptr [RSP + 0x18]
+    36764c7046  MOV RDX,qword ptr [RSP + 0x10]
+    36764c7044  JZ 0x36764c7067
+    36764c7040  MOV RDI,qword ptr [RSP]
+    36764c703c  CMP byte ptr [RBX + 0x8],0x0
+    36764c7037  CALL 0x36764b53c0
+    36764c702e  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764c718e in RadioEndpoint::sendSeekStationResponse (36764c70e0)
+    36764c718e  CALL 0x36764b6ca0
+    36764c718a  MOV RDI,qword ptr [RBX + 0x10]
+    36764c7187  ADD RDX,RDI
+    36764c7184  SUB RCX,RDX
+    36764c7180  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764c717b  MOV RCX,qword ptr [RSP + 0x18]
+    36764c7176  MOV RDX,qword ptr [RSP + 0x10]
+    36764c7174  JZ 0x36764c7197
+    36764c7170  MOV RDI,qword ptr [RSP]
+    36764c716c  CMP byte ptr [RBX + 0x8],0x0
+    36764c7167  CALL 0x36764b53c0
+    36764c715e  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764c72ce in RadioEndpoint::sendScanStationsResponse (36764c7210)
+    36764c72ce  CALL 0x36764b6ca0
+    36764c72ca  MOV RDI,qword ptr [RBX + 0x10]
+    36764c72c7  ADD RDX,RDI
+    36764c72c4  SUB RCX,RDX
+    36764c72c0  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764c72bb  MOV RCX,qword ptr [RSP + 0x18]
+    36764c72b6  MOV RDX,qword ptr [RSP + 0x10]
+    36764c72b4  JZ 0x36764c72d7
+    36764c72b0  MOV RDI,qword ptr [RSP]
+    36764c72ac  CMP byte ptr [RBX + 0x8],0x0
+    36764c72a7  CALL 0x36764b53c0
+    36764c729e  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764c7412 in RadioEndpoint::sendRadioStationInfoNotification (36764c7360)
+    36764c7412  CALL 0x36764b6ca0
+    36764c740e  MOV RDI,qword ptr [RBX + 0x10]
+    36764c740b  ADD RDX,RDI
+    36764c7408  SUB RCX,RDX
+    36764c7404  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764c73ff  MOV RCX,qword ptr [RSP + 0x18]
+    36764c73fa  MOV RDX,qword ptr [RSP + 0x10]
+    36764c73f8  JZ 0x36764c741b
+    36764c73f4  MOV RDI,qword ptr [RSP]
+    36764c73f0  CMP byte ptr [RBX + 0x8],0x0
+    36764c73eb  CALL 0x36764b53c0
+    36764c73e2  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764c756c in RadioEndpoint::sendActiveRadioNotification (36764c74a0)
+    36764c756c  CALL 0x36764b6ca0
+    36764c7568  MOV RDI,qword ptr [RBX + 0x10]
+    36764c7565  ADD RDX,RDI
+    36764c7562  SUB RCX,RDX
+    36764c755e  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764c7559  MOV RCX,qword ptr [RSP + 0x18]
+    36764c7554  MOV RDX,qword ptr [RSP + 0x10]
+    36764c7552  JZ 0x36764c7575
+    36764c754e  MOV RDI,qword ptr [RSP]
+    36764c754a  CMP byte ptr [RBX + 0x8],0x0
+    36764c7545  CALL 0x36764b53c0
+    36764c753c  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764c78ab in RadioEndpoint::sendStationPresetsNotification (36764c7620)
+    36764c78ab  CALL 0x36764b6ca0
+    36764c78a7  MOV RDI,qword ptr [RAX + 0x10]
+    36764c78a4  ADD RDX,RDI
+    36764c78a1  SUB RCX,RDX
+    36764c789d  MOVZX ESI,byte ptr [RAX + 0x9]
+    36764c7898  MOV RCX,qword ptr [RSP + 0x38]
+    36764c7893  MOV RDX,qword ptr [RSP + 0x30]
+    36764c7891  JZ 0x36764c78b5
+    36764c788d  CMP byte ptr [RAX + 0x8],0x0
+    36764c7888  MOV RDI,qword ptr [RSP + 0x20]
+    36764c7883  MOV RAX,qword ptr [RSP + 0x18]
+    36764c787e  CALL 0x36764b53c0
+
+=== call to queueOutgoing @ 36764c7b71 in RadioEndpoint::sendGetTrafficUpdateResponse (36764c79a0)
+    36764c7b71  CALL 0x36764b6ca0
+    36764c7b6d  MOV RDI,qword ptr [R15 + 0x10]
+    36764c7b6a  ADD RDX,RDI
+    36764c7b67  SUB RCX,RDX
+    36764c7b62  MOVZX ESI,byte ptr [R15 + 0x9]
+    36764c7b5d  MOV RCX,qword ptr [RSP + 0x28]
+    36764c7b58  MOV RDX,qword ptr [RSP + 0x20]
+    36764c7b56  JZ 0x36764c7b7b
+    36764c7b51  MOV RDI,qword ptr [RSP + 0x10]
+    36764c7b4c  CMP byte ptr [R15 + 0x8],0x0
+    36764c7b47  CALL 0x36764b53c0
+
+=== call to queueOutgoing @ 36764c7cc8 in RadioEndpoint::sendMuteRadioResponse (36764c7c10)
+    36764c7cc8  CALL 0x36764b6ca0
+    36764c7cc4  MOV RDI,qword ptr [RBX + 0x10]
+    36764c7cc1  ADD RDX,RDI
+    36764c7cbe  SUB RCX,RDX
+    36764c7cba  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764c7cb5  MOV RCX,qword ptr [RSP + 0x18]
+    36764c7cb0  MOV RDX,qword ptr [RSP + 0x10]
+    36764c7cae  JZ 0x36764c7cd1
+    36764c7caa  MOV RDI,qword ptr [RSP]
+    36764c7ca6  CMP byte ptr [RBX + 0x8],0x0
+    36764c7ca1  CALL 0x36764b53c0
+    36764c7c98  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764c7dfe in RadioEndpoint::sendCancelRadioOperationsResponse (36764c7d50)
+    36764c7dfe  CALL 0x36764b6ca0
+    36764c7dfa  MOV RDI,qword ptr [RBX + 0x10]
+    36764c7df7  ADD RDX,RDI
+    36764c7df4  SUB RCX,RDX
+    36764c7df0  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764c7deb  MOV RCX,qword ptr [RSP + 0x18]
+    36764c7de6  MOV RDX,qword ptr [RSP + 0x10]
+    36764c7de4  JZ 0x36764c7e07
+    36764c7de0  MOV RDI,qword ptr [RSP]
+    36764c7ddc  CMP byte ptr [RBX + 0x8],0x0
+    36764c7dd7  CALL 0x36764b53c0
+    36764c7dce  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764c7f38 in RadioEndpoint::sendConfigureChannelSpacingResponse (36764c7e80)
+    36764c7f38  CALL 0x36764b6ca0
+    36764c7f34  MOV RDI,qword ptr [RBX + 0x10]
+    36764c7f31  ADD RDX,RDI
+    36764c7f2e  SUB RCX,RDX
+    36764c7f2a  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764c7f25  MOV RCX,qword ptr [RSP + 0x18]
+    36764c7f20  MOV RDX,qword ptr [RSP + 0x10]
+    36764c7f1e  JZ 0x36764c7f41
+    36764c7f1a  MOV RDI,qword ptr [RSP]
+    36764c7f16  CMP byte ptr [RBX + 0x8],0x0
+    36764c7f11  CALL 0x36764b53c0
+    36764c7f08  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764c8119 in RadioEndpoint::sendGetProgramListResponse (36764c7fc0)
+    36764c8119  CALL 0x36764b6ca0
+    36764c8115  MOV RDI,qword ptr [RBP + 0x10]
+    36764c8112  ADD RDX,RDI
+    36764c810f  SUB RCX,RDX
+    36764c810b  MOVZX ESI,byte ptr [RBP + 0x9]
+    36764c8106  MOV RCX,qword ptr [RSP + 0x18]
+    36764c8101  MOV RDX,qword ptr [RSP + 0x10]
+    36764c80ff  JZ 0x36764c8122
+    36764c80fb  MOV RDI,qword ptr [RSP]
+    36764c80f7  CMP byte ptr [RBP + 0x8],0x0
+    36764c80f2  CALL 0x36764b53c0
+    36764c80e9  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 36764c8610 in NotificationEndpoint::sendNotification (36764c8480)
+    36764c8610  CALL 0x36764b6ca0
+    36764c860c  MOV RDI,qword ptr [RBX + 0x10]
+    36764c8609  ADD RDX,RDI
+    36764c8606  SUB RCX,RDX
+    36764c8602  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764c85fd  MOV RCX,qword ptr [RSP + 0x28]
+    36764c85f8  MOV RDX,qword ptr [RSP + 0x20]
+    36764c85f2  RET
+    36764c85f0  POP R15
+    36764c85ee  POP R14
+    36764c85ec  POP R13
+    36764c85ea  POP R12
+    36764c85e9  POP RBP
+    36764c85e8  POP RBX
+    36764c85e1  ADD RSP,0x98
+
+=== call to queueOutgoing @ 36764c8a58 in NotificationEndpoint::ackNotification (36764c8970)
+    36764c8a58  CALL 0x36764b6ca0
+    36764c8a54  MOV RDI,qword ptr [RBX + 0x10]
+    36764c8a51  ADD RDX,RDI
+    36764c8a4e  SUB RCX,RDX
+    36764c8a4a  MOVZX ESI,byte ptr [RBX + 0x9]
+    36764c8a45  MOV RCX,qword ptr [RSP + 0x18]
+    36764c8a40  MOV RDX,qword ptr [RSP + 0x10]
+    36764c8a3b  RET
+    36764c8a39  POP R12
+    36764c8a38  POP RBP
+    36764c8a37  POP RBX
+    36764c8a33  ADD RSP,0x60
+    36764c8a31  JNZ 0x36764c8a81
+    36764c8a28  XOR RDX,qword ptr FS:[0x28]
+
+=== call to queueOutgoing @ 36764c8cf0 in MessageRouter::sendUnexpectedMessage (36764c8ca0)
+    36764c8cf0  CALL 0x36764b8730
+    36764c8ceb  MOV byte ptr [RSP + 0x7],0xff
+    36764c8ce6  MOV byte ptr [RSP + 0x6],0x0
+    36764c8ce4  MOV ESI,EBX
+    36764c8cde  MOV R8D,0x2
+    36764c8cdc  XOR EDX,EDX
+    36764c8cd7  LEA RCX,[RSP + 0x6]
+    36764c8cd0  MOV RDI,qword ptr [RBP + 0x8f8]
+    36764c8ccb  CALL 0x36764b63c0
+    36764c8cc9  XOR EAX,EAX
+    36764c8cc4  MOV qword ptr [RSP + 0x8],RAX
+
+=== call to queueOutgoing @ 36764c8e43 in MessageRouter::queueOutgoing (36764c8e30)
+    36764c8e43  JMP 0x36764b8730
+    36764c8e41  XOR EDX,EDX
+    36764c8e3e  MOV RCX,RDX
+    36764c8e3a  MOVZX ESI,SIL
+    36764c8e37  MOV R8,RCX
+    36764c8e30  MOV RDI,qword ptr [RDI + 0x8f8]
+    36764c8e2c  RET
+    36764c8e27  MOV EAX,0x1
+    36764c8e20  MOV qword ptr [RDX + 0x100],RSI
+    36764c8e1c  RET
+    36764c8e1a  JZ 0x36764c8e20
+
+=== call to queueOutgoingUnencrypted @ 36764c8e63 in MessageRouter::queueOutgoingUnencrypted (36764c8e50)
+    36764c8e63  JMP 0x36764b8f40
+    36764c8e61  XOR EDX,EDX
+    36764c8e5e  MOV RCX,RDX
+    36764c8e5a  MOVZX ESI,SIL
+    36764c8e57  MOV R8,RCX
+    36764c8e50  MOV RDI,qword ptr [RDI + 0x8f8]
+    36764c8e43  JMP 0x36764b8730
+    36764c8e41  XOR EDX,EDX
+    36764c8e3e  MOV RCX,RDX
+    36764c8e3a  MOVZX ESI,SIL
+    36764c8e37  MOV R8,RCX
+
+=== call to queueOutgoing @ 36764c9003 in MessageRouter::sendChannelOpenResp (36764c8f60)
+    36764c9003  CALL 0x36764b8730
+    36764c9000  SUB R8,RAX
+    36764c8ffc  ADD RCX,qword ptr [RSP]
+    36764c8ff9  MOV RCX,RAX
+    36764c8ff2  MOV RDI,qword ptr [R13 + 0x8f8]
+    36764c8fed  MOV R8,qword ptr [RSP + 0x18]
+    36764c8fe8  MOV EDX,0x1
+    36764c8fe4  MOVZX ESI,BPL
+    36764c8fdf  MOV RAX,qword ptr [RSP + 0x10]
+    36764c8fda  CALL 0x36764b53c0
+
+=== call to queueOutgoing @ 36764c9330 in MessageRouter::closeChannel (36764c92a0)
+    36764c9330  CALL 0x36764b8730
+    36764c932d  SUB R8,RAX
+    36764c9329  ADD RCX,qword ptr [RSP]
+    36764c9326  MOV RCX,RAX
+    36764c9324  MOV ESI,EBP
+    36764c931d  MOV RDI,qword ptr [R13 + 0x8f8]
+    36764c9318  MOV EDX,0x1
+    36764c9313  MOV R8,qword ptr [RSP + 0x18]
+    36764c930e  MOV RAX,qword ptr [RSP + 0x10]
+    36764c9309  CALL 0x36764b53c0
+    36764c9300  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 3676559b10 in VendorExtension::sendData (3676559af0)
+    3676559b10  JMP 0x36764b6ca0
+    3676559b0e  MOV ESI,EAX
+    3676559b0b  MOV RDX,RSI
+    3676559b08  MOV RCX,RDX
+    3676559b04  MOV RDI,qword ptr [RDI + 0x10]
+    3676559b00  MOVZX EAX,byte ptr [RDI + 0x9]
+    3676559af6  RET
+    3676559af4  JNZ 0x3676559b00
+    3676559af0  CMP byte ptr [RDI + 0x8],0x0
+    3676559ae9  JMP qword ptr [RAX + 0x10]
+    3676559ae6  MOV RAX,qword ptr [RDI]
+    3676559ae3  ADD RSI,qword ptr [RAX]
+    3676559ae0  SUB RDX,RSI
+
+=== call to queueOutgoing @ 367655a71e in VideoSink::setVideoFocus (367655a670)
+    367655a71e  CALL 0x36764b6ca0
+    367655a71a  MOV RDI,qword ptr [RBX + 0x10]
+    367655a717  ADD RDX,RDI
+    367655a714  SUB RCX,RDX
+    367655a710  MOVZX ESI,byte ptr [RBX + 0x9]
+    367655a70b  MOV RCX,qword ptr [RSP + 0x18]
+    367655a706  MOV RDX,qword ptr [RSP + 0x10]
+    367655a704  JZ 0x367655a727
+    367655a700  MOV RDI,qword ptr [RSP]
+    367655a6fc  CMP byte ptr [RBX + 0x8],0x0
+    367655a6f7  CALL 0x36764b53c0
+    367655a6ee  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 367655ade2 in BluetoothEndpoint::sendAuthData (367655ad30)
+    367655ade2  CALL 0x36764b6ca0
+    367655adde  MOV RDI,qword ptr [RBX + 0x10]
+    367655addb  ADD RDX,RDI
+    367655add8  SUB RCX,RDX
+    367655add4  MOVZX ESI,byte ptr [RBX + 0x9]
+    367655adcf  MOV RCX,qword ptr [RSP + 0x18]
+    367655adca  MOV RDX,qword ptr [RSP + 0x10]
+    367655adc8  JZ 0x367655adeb
+    367655adc4  MOV RDI,qword ptr [RSP]
+    367655adc0  CMP byte ptr [RBX + 0x8],0x0
+    367655adbb  CALL 0x36764b53c0
+    367655adb2  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 367655affe in BluetoothEndpoint::sendPairingResponse (367655af50)
+    367655affe  CALL 0x36764b6ca0
+    367655affa  MOV RDI,qword ptr [RBX + 0x10]
+    367655aff7  ADD RDX,RDI
+    367655aff4  SUB RCX,RDX
+    367655aff0  MOVZX ESI,byte ptr [RBX + 0x9]
+    367655afeb  MOV RCX,qword ptr [RSP + 0x18]
+    367655afe6  MOV RDX,qword ptr [RSP + 0x10]
+    367655afe4  JZ 0x367655b007
+    367655afe0  MOV RDI,qword ptr [RSP]
+    367655afdc  CMP byte ptr [RBX + 0x8],0x0
+    367655afd7  CALL 0x36764b53c0
+    367655afce  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 367655b716 in InputSource::sendInputReport (367655b6a0)
+    367655b716  CALL 0x36764b6ca0
+    367655b712  MOV RDI,qword ptr [RBX + 0x10]
+    367655b70f  ADD RDX,RDI
+    367655b70c  SUB RCX,RDX
+    367655b708  MOVZX ESI,byte ptr [RBX + 0x9]
+    367655b703  MOV RCX,qword ptr [RSP + 0x18]
+    367655b6fe  MOV RDX,qword ptr [RSP + 0x10]
+    367655b6fc  JZ 0x367655b71f
+    367655b6f8  MOV RDI,qword ptr [RSP]
+    367655b6f4  CMP byte ptr [RBX + 0x8],0x0
+    367655b6ef  CALL 0x36764b53c0
+    367655b6e6  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 367655bd6d in InputSource::handleKeyBindingRequest (367655bc50)
+    367655bd6d  CALL 0x36764b6ca0
+    367655bd69  MOV RDI,qword ptr [RBP + 0x10]
+    367655bd66  ADD RDX,RDI
+    367655bd63  SUB RCX,RDX
+    367655bd5f  MOVZX ESI,byte ptr [RBP + 0x9]
+    367655bd5a  MOV RCX,qword ptr [RSP + 0x28]
+    367655bd55  MOV RDX,qword ptr [RSP + 0x20]
+    367655bd53  JZ 0x367655bd77
+    367655bd4e  MOV RDI,qword ptr [RSP + 0x10]
+    367655bd4a  CMP byte ptr [RBP + 0x8],0x0
+    367655bd45  CALL 0x36764b53c0
+
+=== call to queueOutgoing @ 367655cf5f in NavigationStatusEndpoint::start (367655cee0)
+    367655cf5f  CALL 0x36764b6ca0
+    367655cf5b  MOV RDI,qword ptr [RBX + 0x10]
+    367655cf58  ADD RDX,RDI
+    367655cf55  SUB RCX,RDX
+    367655cf51  MOVZX ESI,byte ptr [RBX + 0x9]
+    367655cf4c  MOV RCX,qword ptr [RSP + 0x18]
+    367655cf47  MOV RDX,qword ptr [RSP + 0x10]
+    367655cf45  JZ 0x367655cf68
+    367655cf41  MOV RDI,qword ptr [RSP]
+    367655cf3d  CMP byte ptr [RBX + 0x8],0x0
+    367655cf38  CALL 0x36764b53c0
+    367655cf2f  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 367655d02f in NavigationStatusEndpoint::stop (367655cfb0)
+    367655d02f  CALL 0x36764b6ca0
+    367655d02b  MOV RDI,qword ptr [RBX + 0x10]
+    367655d028  ADD RDX,RDI
+    367655d025  SUB RCX,RDX
+    367655d021  MOVZX ESI,byte ptr [RBX + 0x9]
+    367655d01c  MOV RCX,qword ptr [RSP + 0x18]
+    367655d017  MOV RDX,qword ptr [RSP + 0x10]
+    367655d015  JZ 0x367655d038
+    367655d011  MOV RDI,qword ptr [RSP]
+    367655d00d  CMP byte ptr [RBX + 0x8],0x0
+    367655d008  CALL 0x36764b53c0
+    367655cfff  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to enqueueOutgoing @ 3676560a66 in ChannelManager::messageToFrames (3676560950)
+    3676560a66  CALL 0x36764b5010
+    3676560a62  AND R12D,0x2
+    3676560a5f  SBB R12D,R12D
+    3676560a58  CMP RBP,0x3f01
+    3676560a55  CMOVBE EBX,EBP
+    3676560a4e  CMP RBP,0x3f00
+    3676560a49  MOV EBX,0x3f00
+    3676560a46  ADD R13,RBX
+    3676560a43  SUB RBP,RBX
+    3676560a3f  MOV RSI,qword ptr [RSP]
+    3676560a3b  MOV RDI,qword ptr [R15 + 0x8]
+    3676560a38  MOVSXD RBX,EBX
+
+=== call to queueOutgoing @ 3676561bbf in ChannelManager::sendFramingError (3676561b70)
+    3676561bbf  CALL 0x36764b68c0
+    3676561bba  MOV byte ptr [RSP + 0x7],0xff
+    3676561bb5  MOV byte ptr [RSP + 0x6],0xff
+    3676561bb2  MOV RDI,RBX
+    3676561bac  MOV R8D,0x2
+    3676561baa  XOR ESI,ESI
+    3676561ba8  XOR EDX,EDX
+    3676561ba5  XOR R9D,R9D
+    3676561ba0  LEA RCX,[RSP + 0x6]
+    3676561b9b  CALL 0x36764b63c0
+    3676561b99  XOR EAX,EAX
+    3676561b94  MOV qword ptr [RSP + 0x8],RAX
+
+=== call to queueOutgoing @ 3676561c69 in ChannelManager::queueOutgoing (3676561c60)
+    3676561c69  JMP 0x36764b68c0
+    3676561c63  MOV R9D,0x1
+    3676561c60  MOVZX EDX,DL
+    3676561c50  JMP 0x3676561c36
+    3676561c4c  MOV EAX,dword ptr [RSP + 0xc]
+    3676561c47  CALL 0x36764b7330
+    3676561c43  MOV dword ptr [RSP + 0xc],EAX
+    3676561c40  MOV RDI,RBX
+    3676561c3b  RET
+    3676561c3a  POP RBX
+
+=== call to queueOutgoing @ 3676561c76 in ChannelManager::queueOutgoingUnencrypted (3676561c70)
+    3676561c76  JMP 0x36764b68c0
+    3676561c73  XOR R9D,R9D
+    3676561c70  MOVZX EDX,DL
+    3676561c69  JMP 0x36764b68c0
+    3676561c63  MOV R9D,0x1
+    3676561c60  MOVZX EDX,DL
+    3676561c50  JMP 0x3676561c36
+    3676561c4c  MOV EAX,dword ptr [RSP + 0xc]
+    3676561c47  CALL 0x36764b7330
+
+=== call to dequeueOutgoing @ 367656309b in ChannelManager::extractEncodedFrame (3676562a00)
+    367656309b  CALL 0x36764b60c0
+    3676563098  MOV RDI,RBX
+    3676563092  JZ 0x3676563658
+    367656308f  TEST RSI,RSI
+    367656308a  MOV RSI,qword ptr [RSP + 0x68]
+    3676563085  CALL 0x36764b8770
+    3676563082  MOV RDI,RBX
+    367656307e  MOV RBX,qword ptr [RSP]
+    3676563077  MOV dword ptr [R13 + 0x1060],EBX
+    3676563073  ADD.LOCK dword ptr [RAX],0x1
+    3676563071  JZ 0x3676563077
+    367656306c  MOV qword ptr [RSP + 0x60],RAX
+
+=== call to queueOutgoing @ 36765658d9 in MediaSinkBase::sendConfig (36765657c0)
+    36765658d9  CALL 0x36764b6ca0
+    36765658d5  MOV RDI,qword ptr [RBP + 0x10]
+    36765658d2  ADD RDX,RDI
+    36765658cf  SUB RCX,RDX
+    36765658cb  MOVZX ESI,byte ptr [RBP + 0x9]
+    36765658c6  MOV RCX,qword ptr [RSP + 0x18]
+    36765658c1  MOV RDX,qword ptr [RSP + 0x10]
+    36765658bf  JZ 0x36765658e2
+    36765658bb  MOV RDI,qword ptr [RSP]
+    36765658b7  CMP byte ptr [RBP + 0x8],0x0
+    36765658b2  CALL 0x36764b53c0
+    36765658a9  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 3676565a62 in MediaSinkBase::ackFrames (36765659c0)
+    3676565a62  CALL 0x36764b6ca0
+    3676565a5e  MOV RDI,qword ptr [RBX + 0x10]
+    3676565a5b  ADD RDX,RDI
+    3676565a58  SUB RCX,RDX
+    3676565a54  MOVZX ESI,byte ptr [RBX + 0x9]
+    3676565a4f  MOV RCX,qword ptr [RSP + 0x18]
+    3676565a4a  MOV RDX,qword ptr [RSP + 0x10]
+    3676565a48  JZ 0x3676565a71
+    3676565a45  TEST R12B,R12B
+    3676565a41  MOV RDI,qword ptr [RSP]
+    3676565a3c  MOVZX R12D,byte ptr [RBX + 0x8]
+    3676565a37  CALL 0x36764b53c0
+
+=== call to queueOutgoing @ 3676566e11 in MediaBrowserEndpoint::mediaGetNode (3676566d40)
+    3676566e11  CALL 0x36764b6ca0
+    3676566e0d  MOV RDI,qword ptr [RBX + 0x10]
+    3676566e0a  ADD RDX,RDI
+    3676566e07  SUB RCX,RDX
+    3676566e03  MOVZX ESI,byte ptr [RBX + 0x9]
+    3676566dfe  MOV RCX,qword ptr [RSP + 0x18]
+    3676566df9  MOV RDX,qword ptr [RSP + 0x10]
+    3676566df7  JZ 0x3676566e1a
+    3676566df3  MOV RDI,qword ptr [RSP]
+    3676566def  CMP byte ptr [RBX + 0x8],0x0
+    3676566dea  CALL 0x36764b53c0
+    3676566de1  MOV qword ptr [RSP + 0x18],0x0
+
+=== call to queueOutgoing @ 3676566feb in MediaBrowserEndpoint::reportAction (3676566eb0)
+    3676566feb  CALL 0x36764b6ca0
+    3676566fe6  MOV RDI,qword ptr [R12 + 0x10]
+    3676566fe3  ADD RDX,RDI
+    3676566fe0  SUB RCX,RDX
+    3676566fda  MOVZX ESI,byte ptr [R12 + 0x9]
+    3676566fd5  MOV RCX,qword ptr [RSP + 0x18]
+    3676566fd0  MOV RDX,qword ptr [RSP + 0x10]
+    3676566fc2  JMP 0x3676566ef9
+    3676566fbd  CALL 0x36764b4650
+
+=== call to queueOutgoing @ 3676567bc8 in MediaPlaybackStatusEndpoint::reportAction (3676567af0)
+    3676567bc8  CALL 0x36764b6ca0
+    3676567bc4  MOV RDI,qword ptr [RBP + 0x10]
+    3676567bc1  ADD RDX,RDI
+    3676567bbe  SUB RCX,RDX
+    3676567bba  MOVZX ESI,byte ptr [RBP + 0x9]
+    3676567bb5  MOV RCX,qword ptr [RSP + 0x18]
+    3676567bb0  MOV RDX,qword ptr [RSP + 0x10]
+    3676567ba9  RET
+    3676567ba7  POP R12
+    3676567ba6  POP RBP
+    3676567ba5  POP RBX
+    3676567ba1  ADD RSP,0x50
+    3676567b9f  JNZ 0x3676567bfe
+
+=== call to queueOutgoing @ 3676567fc8 in AudioSource::send (3676567f20)
+    3676567fc8  CALL 0x36764b6ca0
+    3676567fc5  MOV RDX,RBX
+    3676567fc2  MOV RCX,R12
+    3676567fbe  MOV RDI,qword ptr [R14 + 0x10]
+    3676567fb9  MOVZX ESI,byte ptr [R14 + 0x9]
+    3676567fb7  JZ 0x3676567fcd
+    3676567fb2  CMP byte ptr [R14 + 0x8],0x0
+    3676567fad  CALL 0x36764b5890
+    3676567fa9  ADD RSI,qword ptr [R13]
+    3676567fa6  SUB RDX,RSI
+    3676567fa2  MOV RDX,qword ptr [R13 + 0x18]
+    3676567f9e  MOV RSI,qword ptr [R13 + 0x10]
+    3676567f9b  MOV byte ptr [RBX + 0x8],AL
+
+=== call to queueOutgoing @ 36765680ac in AudioSource::microphoneResponse (3676568000)
+    36765680ac  CALL 0x36764b6ca0
+    36765680a8  MOV RDI,qword ptr [RBX + 0x10]
+    36765680a5  ADD RDX,RDI
+    36765680a2  SUB RCX,RDX
+    367656809e  MOVZX ESI,byte ptr [RBX + 0x9]
+    3676568099  MOV RCX,qword ptr [RSP + 0x18]
+    3676568094  MOV RDX,qword ptr [RSP + 0x10]
+    3676568092  JZ 0x36765680b5
+    367656808e  MOV RDI,qword ptr [RSP]
+    367656808a  CMP byte ptr [RBX + 0x8],0x0
+    3676568085  CALL 0x36764b53c0
+    367656807c  MOV qword ptr [RSP + 0x18],0x0
+
