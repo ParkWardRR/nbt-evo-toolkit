@@ -1,0 +1,9 @@
+# From Linux_rfs.img /etc/shadow (Version13 RC2304 F31BMM151-680)
+# root and 20sbrKenpro: randomized SHA-512 crypt (NOT crackable via JtR wordlist/incremental)
+# adit-service: EMPTY PASSWORD (primary SSH attack vector)
+# ivilinux: locked
+
+root:$6$H6n3F/m6l5X$7VzAD8uStAsxqLF75FkyRvljk0A20T3dJud8qnqtTnetY7nDMDDxyGBfUuKNZDG7hxYScsNFnJULSXkYWy4d1/
+20sbrKenpro:$6$rVKZVWI1qo//Q$J4LtQoEXtWCLArk20rPzuUlFkjhZw/WdSiFcZgu6ArlXY/1B.bpAWJ/se4WhvyyHmofZxrZ6l.9o7Pr41MrSt1/
+adit-service:::0:99999:7:::
+ivilinux:!:19530:0:99999:7:::

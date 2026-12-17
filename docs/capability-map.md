@@ -42,6 +42,7 @@ knob — don't stop:
 | Add UI/behavior via an HMI plugin | `capabilities/plugins/` | no (file install) | HU dev access |
 | Install a custom 3D vehicle model | `capabilities/vehicle_models/` | no (file install) | HU dev access |
 | Stage/install any file on the HU over SSH | `docs/staging-files-over-ssh.md` | no (file install) | HU dev access (OPT_DEBUG) |
+| Research the Subaru Gen 4 CP1 (Denso) head unit | `capabilities/subaru_cp1/` | no (static analysis) | firmware download; live unit for exploit paths |
 
 ## The rule of thumb for "will this stick?"
 
