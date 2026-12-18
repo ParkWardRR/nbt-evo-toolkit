@@ -26,11 +26,17 @@ the recipe that combines them.
 
 ## 0 · Before you touch anything
 
-- **Hardware reality check.** NBT EVO CarPlay runs **wired over USB** and needs the Apple **MFi
-  authentication** path on the media USB port. Coding cannot conjure hardware: if your car has no
-  media USB port / no MFi auth chip, the coding bits won't produce CarPlay. Cars built with the USB
-  media interface (most 2016+) have it. This recipe is **wired only**: no wireless CarPlay path was
-  found on the NBT EVO.
+- **Hardware reality check.** NBT EVO CarPlay is **wireless** — the iPhone pairs over Bluetooth and
+  then joins the head unit's own Wi-Fi, which carries the CarPlay session. It still needs the Apple
+  **MFi authentication** path, so coding cannot conjure hardware: without the MFi auth chip the
+  coding bits won't produce CarPlay. Cars built with the USB media interface (most 2016+) have it.
+
+  > **Correction (2026-12-17).** Earlier revisions of this page said NBT EVO CarPlay "runs wired over
+  > USB" and that "no wireless CarPlay path was found". Both are wrong. Measured: a car in this
+  > project's fleet runs **fullscreen wireless CarPlay as delivered from the factory**, and the
+  > transport is Wi-Fi (the iPhone declines an unacceptable render size by joining the car's Wi-Fi and
+  > then never offering CarPlay at all). Wired USB CarPlay is **not** an NBT EVO path. The coding and
+  > FSC halves below are unaffected — they gate the feature, not the transport.
 - **Back up your coding.** `python -m capabilities.coding.tools.read_coding --host <HU> -o backup.ncd`.
   This is your one-command revert.
 - **Know your CAFD version.** The coordinates below are from CAFD `00001EF6` (layouts `006.048.013`
@@ -128,8 +134,8 @@ Earlier versions of this page listed these as CarPlay bits. The evidence says th
 | Coordinate | Token | Why it doesn't belong here |
 |---|---|---|
 | `dg3003 / byte 20 / 0x40` | `WLAN_DIAGNOSE` | A Wi-Fi diagnostic mode. No CarPlay, connectivity, media or HMI code reads it, and it's already 1 in stock coding. |
-| `dg3000 / byte 22 / 0x80` | `APPLE_ENHANCEMENTS` | Off in the known-working CarPlay coding, so it isn't required. |
-| `dg3003 / byte 2 / 0x01` | `A4A_WIRELESS_IOS` | A4A is BMW's own smartphone-apps link, not CarPlay. No wireless CarPlay path was found on NBT EVO. |
+| `dg3000 / byte 22 / 0x80` | `APPLE_ENHANCEMENTS` | Not required, now shown from **both** directions: it is **0** on one known-working CarPlay car, and **1** on two others that also run CarPlay (2026-12-17). CarPlay works either way, so this bit does not gate it. |
+| `dg3003 / byte 2 / 0x01` | `A4A_WIRELESS_IOS` | A4A is BMW's own smartphone-apps link, not the CarPlay enable. **Not** because wireless CarPlay doesn't exist — it is the only NBT EVO transport (see §0) — but because this bit is already **1 by CAFD default** and reads 1 on every car measured, so it is nothing you need to set. Leave it alone. |
 | `dg3004 / byte 32 / 0x03` | `CP_NMEA_VARIANT` | A GPS datum setting (WGS-84 or GCJ-02 for mainland China), not an enable. Leave it at stock. |
 
 The old claim that one firmware function, `FUN_00334d3c`, reads "three CarPlay enable points" was
