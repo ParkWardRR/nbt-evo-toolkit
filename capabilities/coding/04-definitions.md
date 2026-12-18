@@ -175,6 +175,15 @@ parameters, 1419 matched between the two cars and 62 differed; among those 62:
 
 A misaligned map does not produce four coherent agreements like that; it produces noise.
 
+A fifth confirmation comes from a change made to both cars rather than a difference between them.
+`0x3004/10/0x80`, which the overlay names **"ZBE touch-display (touch-screen iDrive) fitted"**, reads
+**Active** on both — and both cars had a **touchscreen retrofitted and professionally coded**. Its
+CAFD default is 0, so this is not a factory state on either car. That independently confirms both the
+coordinate *and* the overlay's reading of what it means, from a physical modification whose presence
+is known outside the coding data. Mind the naming trap, though: "ZBE" is the iDrive *controller*
+(Zentrale Bedieneinheit), so several nearby `ZBE Touch …` bits at `0x3000/106` and `0x3004/8` concern
+the controller's **touchpad**, not a touch display. Don't read a touch-display state off those.
+
 ### What this does not establish
 
 - **Not proof for all 1481.** The cross-checks are strong evidence against remapping *in the regions

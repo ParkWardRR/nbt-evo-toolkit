@@ -27,16 +27,23 @@ the recipe that combines them.
 ## 0 · Before you touch anything
 
 - **Hardware reality check.** NBT EVO CarPlay is **wireless** — the iPhone pairs over Bluetooth and
-  then joins the head unit's own Wi-Fi, which carries the CarPlay session. It still needs the Apple
-  **MFi authentication** path, so coding cannot conjure hardware: without the MFi auth chip the
-  coding bits won't produce CarPlay. Cars built with the USB media interface (most 2016+) have it.
+  then joins the head unit's own Wi-Fi, which carries the CarPlay session. Two pieces of hardware
+  have to be there, and coding cannot conjure either:
+  - the Apple **MFi authentication** chip (cars built with the USB media interface, most 2016+,
+    have it); and
+  - a **Wi-Fi antenna** on the head unit. Not every car has one fitted, and without it the wireless
+    session has nothing to run over. On one car in this project's fleet the antenna was **retrofitted
+    by the owner** specifically to make wireless CarPlay work. If you code everything correctly and
+    the phone still won't hold a session, check the antenna before you re-read the coding.
 
   > **Correction (2026-12-17).** Earlier revisions of this page said NBT EVO CarPlay "runs wired over
-  > USB" and that "no wireless CarPlay path was found". Both are wrong. Measured: a car in this
-  > project's fleet runs **fullscreen wireless CarPlay as delivered from the factory**, and the
-  > transport is Wi-Fi (the iPhone declines an unacceptable render size by joining the car's Wi-Fi and
-  > then never offering CarPlay at all). Wired USB CarPlay is **not** an NBT EVO path. The coding and
-  > FSC halves below are unaffected — they gate the feature, not the transport.
+  > USB" and that "no wireless CarPlay path was found". Both are wrong — wireless Wi-Fi is the only
+  > NBT EVO CarPlay transport; there is no wired USB CarPlay path on this platform. (Evidence: the
+  > iPhone's response to an unacceptable render size is to join the car's Wi-Fi and then never offer
+  > CarPlay at all.) A fleet car runs **fullscreen wireless CarPlay in daily use** — but note it got
+  > there by **coding plus a retrofitted Wi-Fi antenna**, not from the factory: its FA has no `6CP`
+  > and a 2023 backup still read `CARPLAY_SWT` = 0. That is this recipe working, not a car that
+  > shipped with the feature. The coding and FSC halves gate the feature, not the transport.
 - **Back up your coding.** `python -m capabilities.coding.tools.read_coding --host <HU> -o backup.ncd`.
   This is your one-command revert.
 - **Know your CAFD version.** The coordinates below are from CAFD `00001EF6` (layouts `006.048.013`
