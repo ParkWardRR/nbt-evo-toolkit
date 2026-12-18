@@ -264,13 +264,14 @@ The underlying mechanism is not in doubt, only `6CP`'s status: §3.1 notes that 
   — *field report*). So §5 step 5 on this car is a **pin-position check**, not a continuity hunt —
   cheaper and more likely to resolve than I first wrote.
 - **F22 — still undecoded.** mdecoder's free tier cut off after one VIN. Its FA is unknown: `3AG`,
-  `508`/`507`, `5DP` all unconfirmed. Don't assume it mirrors the F32; it's a different model year
-  and a different trim. It is also the one the K-CAN3 reports (below) are about.
+  `508`/`507`, `5DP` all unconfirmed. Don't assume it mirrors the F32; it's a different model year,
+  a different trim, and the car whose head unit is original. It is also the one the K-CAN3 reports
+  (below) are about.
 - **Both run ID6.** This page's coordinates come from CAFD `00001EF6` @ `006.048.013`. Confirm each
   car's live CAFD with `identify_btld.py` before trusting a coordinate — tokens carry across builds,
-  coordinates may not ([versioning.md](../docs/versioning.md)). **Both head units are factory**
-  (operator, 2026-12-15); the divergence to expect is from years of dealer software updates since
-  build, not from a retrofit.
+  coordinates may not ([versioning.md](../docs/versioning.md)). **The F32's head unit was swapped in**
+  (operator, 2026-12-18), which makes a divergence there more likely, not less — its software line
+  follows that unit's history, not the car's build date. The F22's head unit is the car's own.
 - **The F32's S610 HUD is not in scope here**, but it shares the parking/camera display path's coding
   neighbourhood. Don't batch HUD and camera changes in one write.
 

@@ -4,7 +4,8 @@
 > [rear-view-camera.md](rear-view-camera.md) (the `6CP` / VO-recode hazard). This page is the
 > **runbook**: what to do, in what order, with the decision gates that can stop it early.
 >
-> **Car:** F32 428i, built 2015-11, factory NBT EVO ID6, aftermarket **Stealth Hitch** (concealed,
+> **Car:** F32 428i, built 2015-11, **swapped-in NBT EVO** (not the car's original head unit),
+> aftermarket **Stealth Hitch** (concealed,
 > chassis-mounted). **Rack:** Kuat **Sherpa 2.0**. **Goals, operator's priority order:** PDC silence
 > now · working lights later · possibly towing eventually.
 
@@ -41,8 +42,9 @@ Everything here is free and reversible. **Do not buy anything until Phase 0 is d
 **On the car (needs the ENET cable: OBD-II, ignition to terminal 15):**
 
 - [ ] `python -m capabilities.coding.tools.identify_btld --host <HU>` — confirm BTLD / live CAFD.
-      Don't assume it matches `00001EF6` @ `006.048.013` — the bundled coordinates came from one
-      unit on `007.051.002`, and this car has had years of dealer software updates since build.
+      Don't assume it matches `00001EF6` @ `006.048.013`. This car's head unit was **swapped in**, so
+      its software line tracks whatever that unit carried and was flashed to, not this car's build
+      date — read it, never infer it.
 - [ ] `python -m capabilities.coding.tools.read_coding --host <HU> -o f32-baseline.ncd` — **the revert
       image.** Keep it.
 - [ ] `python -m capabilities.coding.tools.decode_coding f32-baseline.ncd --dg 3001 --dg 300A`
@@ -351,5 +353,4 @@ do differently when it arrives is 2a — pick the board so the AHM can see it.
    official contents breakdown.
 5. **That F30 procedures carry to an F32.** No F32 or F22 retrofit case is documented anywhere
    I searched.
-6. **That this car's CAFD matches this repo's coordinates.** The HU is factory, so the risk is
-   accumulated dealer software updates rather than a retrofit. Phase 0 step 1 checks it.
+6. **That the swapped-in HU's CAFD matches this repo's coordinates.** Phase 0 step 1 checks it.
