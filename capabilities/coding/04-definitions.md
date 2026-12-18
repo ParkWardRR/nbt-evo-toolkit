@@ -90,28 +90,81 @@ A regeneration check: the decrypted CAFD XML for `00001EF6` v`006.048.013` is by
 NBT EVOs on that version — its `sha256` is in [docs/psdzdata-manifest.md](../../docs/psdzdata-manifest.md).
 If your decrypt matches, your source and pipeline agree before you build names on top.
 
-The bundled map covers v`006.048.013` and v`006.064.014` (same layout), and has since been shown to
-fit v`006.031.018` and v`006.039.205` as well — see below. On a CAFD version outside that range,
-regenerate from your own CAFD rather than trusting these coordinates — see
-[docs/versioning.md](../../docs/versioning.md) for what's version-stable vs. what moves.
+**The shortcut, if your version is near a version already named.** You do not have to re-run
+extract-enums to get a usable map for a neighbouring CAFD. Run decrypt + skeleton on your own `.caf`,
+then carry the existing names across, matching on `(datagroup, byte, mask)` and **only where all
+three are identical**. Keep your own coordinates, masks, shifts and defaults; let the overlay supply
+nothing but `name`, `token` and value labels. Measured on two cars one and eight minor versions off
+the reference, that named 1459/1466 and 1478/1479 parameters with no unnamed remainder. Every
+unmatched coordinate was a coarse block (next section) — mark those explicitly rather than guessing a
+name, and record which reference fields they span so the limitation shows up at the point of use.
+
+The bundled map covers v`006.048.013` and v`006.064.014` (same layout). It has since been checked
+against v`006.031.018` and v`006.039.205` by building those CAFDs too and diffing them: the layout
+is identical and no decoded value disagrees, but the older version subdivides several bytes more
+coarsely, so a handful of the map's parameters are not fields on it at all — see below. **Regenerate
+from your own CAFD whatever version you are on**; it is cheap, and it is the only way to learn which
+coordinates your car actually defines. See [docs/versioning.md](../../docs/versioning.md) for what's
+version-stable vs. what moves.
 
 ## How far does one map stretch?
 
-Further than the two versions it was built for. Measured on two different NBT EVO cars (2026-12-17):
+Further than the version it was built for — but the honest way to find out is to build the other
+versions too and diff them, not to check that addresses resolve. Measured on two different NBT EVO
+cars (2026-12-17), by decrypting each car's **own** CAFD out of the operator's own PSdZData and
+comparing it coordinate-by-coordinate with the bundled map:
 
-| | CAFD | coordinates resolving | datagroups |
-|---|---|---|---|
-| car A | `006.031.018` | **1481 / 1481 (100%)** | 17 |
-| car B | `006.039.205` | **1481 / 1481 (100%)** | 17 |
-| the bundled map | `006.048.013` | — | — |
+| | CAFD | coding coordinates | shared with the bundled map | raw values disagreeing |
+|---|---|---|---|---|
+| car A | `006.031.018` | 1466 | 1459 | **0** |
+| car B | `006.039.205` | 1479 | 1478 | **0** |
+| the bundled map | `006.048.013` | 1481 | — | — |
 
-Both cars carry datagroups `0x3000`–`0x3010` at **byte-identical page sizes**
-(`150 150 150 149 50 150 100 50 80 76 50 30 80 79 5 8 132`).
+Datagroups `0x3000`–`0x300D` carry **byte-identical page sizes on all three versions** (150, 70, 83,
+40, 34, 79, 40, 9, 80, 27, 50, 7, 12, 9). Decoding each car's live coding backup twice — once
+against its own CAFD, once against the bundled map — produced **not one differing value** on any
+shared coordinate. The layout did not move.
 
-**Address coverage alone proves very little** — resolving to a byte that exists is cheap, and a
-remapped coordinate still resolves. What makes this credible is that decoded *values* agree with
-facts established through entirely separate channels. Of the 1481 parameters, 1419 matched between
-the two cars and 62 differed; among those 62:
+Rebuilding the bundled map's own version from scratch also reproduced it **exactly**: 1481 against
+1481, no coordinate on either side only. (The fresh build emits three more entries — `TL_ID`,
+`CAF_ID` and `SIGNATURE` at `0x300E`/`0x300F`/`0x3010` — but those are the CAFD's own trailer, not
+coding parameters, and the map is right to exclude them.)
+
+### Resolving is not the same as being defined
+
+**Address coverage proves very little on its own.** Resolving to a byte that exists is cheap, a
+remapped coordinate still resolves, and — the trap — a coordinate can resolve on a car whose CAFD
+**does not define a field there at all**. Do not report "N/N coordinates resolve" as a fit result.
+
+What actually changes between CAFD versions is **field subdivision**. Where an older CAFD has one
+coarse field, a newer one splits the same byte into named sub-fields as features land:
+
+| coordinate | `006.031.018` (car A) | `006.039.205` / `006.048.013` |
+|---|---|---|
+| `0x3000` byte 42 | one field, mask `0xFE` | `0x06` `0x18` `0x60` `0x80` |
+| `0x3000` byte 43 | one field, mask `0xFF` | `0x07` `0xF8` (+ byte 44) |
+| `0x3000` byte 59 | one field, mask `0xFF` | `0x01` `0xFE` (+ byte 60) |
+| `0x3000` byte 111 | one field, mask `0xFF` | `0x07` `0x08` `0x30` `0xC0` |
+| `0x3001` byte 20 | one field, mask `0xE0` | `0x60` `0x80` |
+| `0x3001` byte 64 | one field, mask `0x07` | `0x01` `0x02` `0x04` |
+| `0x300A` byte 15 | one field, mask `0xFF` | `0x07` `0xF8` (+ byte 16) |
+
+That accounts for the whole count spread. Car A has 7 such coarse blocks, car B has 1. Inside car
+A's blocks sit twelve parameters the bundled map names and car A's own CAFD does not define — RSL
+illuminated front grille, extended ambient light ensembles, PMA long-press, Rolls-Royce off-road
+preview, ZBE hard key layout, EV charging plug lock, USB profile directory name, Rolls-Royce RSE
+infotainment, HMI main-menu layout, parking priority mode, and two active-PDC flags. Mostly
+later-model or other-brand features, all reading 0. **They are not codeable on that car through the
+bundled map**: a write would land in bits its own definition treats as one undifferentiated value.
+
+So when you regenerate from your own CAFD, keep the coordinate set your CAFD gives you and graft
+names on only where the coordinate is **bit-identical**. Never let a name overlay introduce a
+coordinate, a mask or a default your own CAFD doesn't have.
+
+### Why the map is nonetheless trustworthy here
+
+Decoded *values* agree with facts established through entirely separate channels. Of the shared
+parameters, 1419 matched between the two cars and 62 differed; among those 62:
 
 | coordinate | parameter | car A | car B | independent confirmation |
 |---|---|---|---|---|
@@ -127,14 +180,33 @@ A misaligned map does not produce four coherent agreements like that; it produce
 - **Not proof for all 1481.** The cross-checks are strong evidence against remapping *in the regions
   they touch*. Before writing any specific coordinate, still verify that one from the consuming
   firmware or by apply-and-revert — [05-apply-observe-revert.md](05-apply-observe-revert.md).
+- **Nothing about whether the firmware reads a coarse block's sub-bits.** The CAFD says the coding
+  layer doesn't subdivide them on that version. What the consuming binary does with those bits is a
+  separate question needing the firmware-token layer.
 - **Nothing about non-coding version-sensitive items.** The `blobB` offset, the coding-key offset,
   HMI node/material names and the plugin ABI are per-**SWFL build**, not per-CAFD. This result says
   nothing about them.
-- **Deviation-from-default counts across versions are meaningless.** Comparing a car on one CAFD
-  against another CAFD's factory defaults produced ~500 "deviations" out of 1323 defaulted
-  parameters on both cars — almost all of it version/market/variant difference, not coding. Do not
-  read such a number as "changes that would be lost in a reflash". A real change count needs that
-  car's **own** CAFD defaults.
+
+### Deviation-from-default is not a change count — in either direction
+
+Decoding a factory-coded car against CAFD defaults reports roughly **500 "deviations"**, and it is
+tempting to read that as either accumulated coding or a cross-version artifact. It is neither.
+Measured both ways on both cars:
+
+| | vs its **own** CAFD defaults | vs the reference CAFD's defaults | defaulted parameters |
+|---|---|---|---|
+| car A | 509 | 506 | 1336 |
+| car B | 501 | 498 | 1350 |
+
+The number barely moves — so it is **not** mostly version/market/variant mismatch, as this page
+previously claimed. It stays at ~38% against the car's own CAFD because **a CAFD default is not the
+factory value**. Actual factory coding is calculated from the vehicle order (FA) and the enable
+codes; the default column is only the fallback the calculation starts from. A stock, never-coded car
+deviates from its own CAFD defaults in well over a third of parameters.
+
+Do not read such a count as "changes that would be lost in a reflash", and do not expect switching
+to the car's own CAFD to fix it. To find what *you* changed, diff against a signed backup you took
+before you started — that is the only baseline that means anything.
 
 ## Authoring user-facing wording
 
